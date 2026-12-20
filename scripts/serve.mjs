@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 const root = normalize(fileURLToPath(new URL("../", import.meta.url)));
 const port = Number(process.env.PORT || 8080);
 const mimeTypes = {
+  ".pdf": "application/pdf",
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".ico": "image/x-icon",
@@ -19,7 +20,7 @@ const mimeTypes = {
 
 createServer((request, response) => {
   const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
-  const requested = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
+  const requested = pathname.replace(/^\/+/, "") + (pathname.endsWith("/") ? "index.html" : "");
   const filePath = normalize(join(root, requested));
 
   if (!filePath.startsWith(root) || !existsSync(filePath) || !statSync(filePath).isFile()) {
