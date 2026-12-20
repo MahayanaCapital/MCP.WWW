@@ -1,0 +1,33 @@
+name: Preserve market editions
+on:
+  schedule:
+    - cron: '17 8,13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: collect-market-editions
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Save daily editions on the market-archive branch
+        run: |
+          if git ls-remote --exit-code origin refs/heads/market-archive; then
+            git fetch origin market-archive
+            git worktree add --detach issues FETCH_HEAD
+          else
+            git worktree add --detach issues HEAD
+            git -C issues switch --orphan market-archive
+          fi
+          node scripts/save-brief.cjs en
+          node scripts/save-brief.cjs zh
+          cd issues
+          git add -- '*.json'
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Archive daily Markets Brief"
+            git push origin HEAD:refs/heads/market-archive
+          fi

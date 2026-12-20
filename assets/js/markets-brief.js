@@ -1,6 +1,7 @@
 /* Mahayana Markets Brief — renders the daily edition from /api/brief */
 (() => {
-  const root = document.querySelector('.mb');
+  const archive = typeof document === 'undefined' && typeof module !== 'undefined';
+  const root = archive ? { dataset: { lang: process.argv[2] } } : document.querySelector('.mb');
   if (!root) return;
   const lang = root.dataset.lang === 'zh' ? 'zh' : 'en';
   const ZH = lang === 'zh';
@@ -209,6 +210,11 @@
   function fail() {
     $('[data-mb="headline"]').textContent = ZH ? '全球金融市場簡報' : 'The Global Markets Brief';
     $('[data-mb="body"]').innerHTML = `<div class="mb-error">${T.error}</div>`;
+  }
+
+  if (archive) {
+    module.exports = wrap;
+    return;
   }
 
   // Placeholder date while loading
