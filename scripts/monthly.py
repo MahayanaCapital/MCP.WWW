@@ -1,6 +1,5 @@
 import sys,subprocess,json
 from pathlib import Path
-from bs4 import BeautifulSoup
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import pdfmetrics as fm
 from reportlab.pdfbase.ttfonts import TTFont
@@ -62,11 +61,8 @@ def para(y,s,z=False,size=13,x=34,w=472):
     assert y+h<668,(s,y+h)
     obj.drawOn(c,x,720-y-h)
     return y+h+10
-def page(label,essay=False):
+def page(label):
     c.showPage()
-    if essay:
-        c.setPageSize((756,1008))
-        c.scale(1.4,1.4)
     key=str(c.getPageNumber())
     c.bookmarkPage(key)
     c.addOutlineEntry(label,key)
@@ -96,39 +92,14 @@ ref='origin/market-archive'
 files=git('ls-tree','-r','--name-only',ref,month).splitlines()
 dates=sorted({Path(f).name[:10] for f in files})
 assert dates
-essays=[]
-for path in sorted(Path('insights').glob('*/index.html')):
-    en=BeautifulSoup(path.read_text(encoding='utf8'),'html.parser')
-    stamp=en.select_one('.article-deck').get_text(' ',strip=True)
-    import datetime
-    if month!='2026-12' and datetime.date.fromisoformat(month+'-01').strftime('%B %Y') not in stamp and month not in stamp:
-        continue
-    essays.append(BeautifulSoup((Path('zh-tw')/path).read_text(encoding='utf8'),'html.parser') if z else en)
-front=2+(len(essays)+11)//12
 txt(34,158,pick('Market editions','市場簡報')+'   /   '+dates[0]+('   -   '+dates[-1] if len(dates)>1 else ''),15,pick('B','T'),red)
 para(184,pick('Only listed editions are available. Automated commentary uses delayed quotes from Yahoo Finance and is provided for information only.','市場簡報自 2026 年 12 月 20 日起留存，僅收錄所列日期。自動生成的評論及延遲行情僅供參考。'),z,12)
 for i,date in enumerate(dates):
     x,y=34+120*(i//8),270+22*(i%8)
-    num=str(front+1+i*2)
+    num=str(3+i*2)
     txt(x,y,date[5:]+'    /    '+pick('p. '+num,'第 '+num+' 頁'),11,pick('G','T'))
     c.linkAbsolute('',num,(x,716-y,x+110,735-y))
-if essays:
-    rule(460)
-    txt(34,505,pick('Insights   /   '+str(len(essays))+' essays','洞見目錄   /   共 '+str(len(essays))+' 篇'),18,pick('I','T'),red)
-    c.linkAbsolute('','3',(34,180,506,250))
-photo('markets-hero-nyc',34,550,472,110)
-for i,doc in enumerate(essays):
-    if i%12==0:
-        page(pick('Essay index','洞見目錄'))
-        txt(34,100,pick('Insights','洞見目錄'),30,pick('G','T'))
-    y=165+i%12*43
-    rule(y-23)
-    num=str(front+1+len(dates)*2+i)
-    txt(34,y,num,11,'B',red)
-    name=doc.h1.get_text(' ',strip=True)
-    font=pick('G','T')
-    txt(65,y,name,min(13,438/fm.stringWidth(name,font,1)),font)
-    c.linkAbsolute('',num,(34,704-y,506,743-y))
+photo('markets-hero-nyc',34,478,472,182)
 for date in dates:
     data=json.loads(git('show',ref+':'+month+'/'+date+'-'+lang+'.json'))
     assert data['edition']['date']==date
@@ -151,33 +122,6 @@ for date in dates:
         assert x<500
         txt(x,y,q['name'][:24],8,pick('G','T'))
         txt(x+226,y,f"{q['price']:,.4f}   {q['pct']:+.2f}%",8,'G',ink,True)
-for doc in essays:
-    page(pick('Insights','洞見')+'   /   '+doc.select_one('.article-author h2').text,essay=True)
-    blocks=[('title',doc.h1.get_text(' ',strip=True)),('deck',doc.select_one('.article-deck p').get_text(' ',strip=True))]
-    for el in doc.select('.article-body h2,.article-body h3,.article-body p,.article-body li,.article-body blockquote'):
-        blocks.append((el.name,el.get_text(' ',strip=True)))
-    for trial in range(0,80):
-        size=(14 if z else 13)-trial*.1
-        rows=[]
-        for kind,s in blocks:
-            emph=kind in ('h2','h3','title','blockquote')
-            fs=size*({'title':2,'h2':1.22,'h3':1.06,'deck':1.08}.get(kind,1))
-            font='T' if z else ('B' if emph else 'G')
-            obj=Paragraph(escape(s),ParagraphStyle('essay',fontName=font,fontSize=fs,leading=fs*1.33,textColor=HexColor(red if emph else ink),wordWrap='CJK' if z else None))
-            rows.append((obj,obj.wrap(472,720)[1],size*(.25 if kind in ('h2','h3','li') else .58)))
-        space=592-sum(h+g for _,h,g in rows)
-        if space>=85: break
-    assert size>=6.2 and space>=85,(doc.h1.text,size)
-    y=62
-    for k,(obj,h,g) in enumerate(rows):
-        obj.drawOn(c,34,720-y-h)
-        y+=h+g
-        if k==0:
-            txt(34,y+10,doc.select_one('.article-author h2').text,10,'T' if z else 'I',red)
-            y+=22
-            height=min(245,space)
-            image('assets/'+doc.select_one('.article-lead-image img')['src'].split('assets/')[1],34,y,472,height)
-            y+=height+10
 c.save()
 doc=pymupdf.open(pdf)
 doc.rewrite_images(dpi_threshold=210,dpi_target=180,quality=89)
