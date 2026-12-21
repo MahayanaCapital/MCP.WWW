@@ -47,6 +47,7 @@
 .mb-title { margin: 26px 0 6px; font: 800 clamp(48px, 8.4vw, 132px)/.95 var(--mb-display); letter-spacing: -.035em; }
 .mb-zh .mb-title { font-weight: 900; letter-spacing: .02em; }
 .mb-title em { font-style: italic; font-weight: 500; color: var(--mb-accent); }
+.mb-zh .mb-title strong { font-style: normal; font-weight: 900; color: var(--mb-accent); }
 .mb-strap { margin: 12px auto 22px; max-width: 760px; font: italic 400 17px/1.5 var(--mb-serif); color: var(--mb-muted); }
 .mb-rules { border-top: 3px solid var(--mb-rule); border-bottom: 1px solid var(--mb-rule); height: 7px; }
 
