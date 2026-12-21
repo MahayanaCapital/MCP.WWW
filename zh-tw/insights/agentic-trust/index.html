@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="自主執行很容易做出驚豔展示，卻極難獲得生產環境授權。決定智能體落地速度的，是可驗證的邊界而非模型分數。">
+  <title>智能體的信任邊界：企業何時才敢交出執行權？ — MCP</title>
+  <link rel="canonical" href="https://www.mahayanacap.com/zh-tw/insights/agentic-trust/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/MCP_favicon_32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../../assets/img/MCP_favicon_16x16.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/mahayanacap.css?v=20261028">
+</head>
+<body class="article-page">
+  <header class="site-header navbar navbar-expand-lg" data-bss-component="navbar"><a class="brand logo-link" href="../../../zh-tw/#top" aria-label="MahayanaCap 首頁"><img class="site-logo" src="../../../assets/img/MAHAYANA_CAPITAL_logo_web_white_v2.png" alt="Mahayana Capital"></a><nav class="nav-links navbar-nav ms-auto align-items-lg-center" aria-label="主導航"><a class="nav-link" href="../../../zh-tw/#belief">投資理念</a><a class="nav-link" href="../../../zh-tw/#companies">被投企業</a><a class="nav-link" href="../">洞見</a><a class="nav-link" href="../../../zh-tw/markets/">市場</a><a class="nav-link" href="../../../zh-tw/team/">團隊</a><a class="nav-cta" href="mailto:hello@mahayanacap.com">與我們同行 ↗</a><a class="nav-link lang-switch" href="../../../insights/agentic-trust/" aria-label="English version">EN</a></nav><button class="menu-button" aria-expanded="false" aria-label="打開菜單"><span></span><span></span></button></header>
+  <main>
+    <article>
+      <header class="article-hero container-fluid">
+        <a class="article-back" href="../">← 全部洞見</a>
+        <div class="article-label">觀點 · 人工智能</div>
+        <h1>智能體的信任邊界：企業何時才敢<span>交出執行權？</span></h1>
+        <div class="article-deck">
+          <p>從生成建議到直接操作資料庫、發起付款與修改工單，AI 智能體正在跨越「只讀」與「可寫」的分水嶺。企業真正猶豫的從來不是模型夠不夠聰明，而是出錯時誰來兜底、邊界能否被嚴格鎖死。</p>
+          <div><span>Mahayana Research</span><span>2026 年 12 月 · 閱讀 9 分鐘</span></div>
+        </div>
+      </header>
+      <figure class="article-lead-image">
+        <img src="../../../assets/img/companies/nova-ai.webp" alt="工程團隊正在審核智能體工作流程與系統權限圖譜">
+        <figcaption>在企業系統裡，權限永遠是逐級贏得的，而不是一次授予的。</figcaption>
+      </figure>
+      <div class="article-layout container-fluid">
+        <aside class="article-aside">
+          <span>本文內容</span>
+          <ol>
+            <li><a href="#gap">展示與授權的落差</a></li>
+            <li><a href="#pillars">四層信任架構</a></li>
+            <li><a href="#rollout">漸進式放權</a></li>
+            <li><a href="#questions">給創始人的問題</a></li>
+          </ol>
+        </aside>
+        <div class="article-body">
+          <p class="article-intro">讓一個智能體在沙盒裡完成複雜任務已經不再稀奇；讓財務長、法務長與資訊安全長簽字同意它接入生產系統，卻依然是當今企業軟體最難跨越的一步。</p>
+          <p>原因並不複雜：過去的企業軟體是確定性的，錯誤來自明確的程式碼缺陷或人為誤操作；而機率型智能體則可能在九十九次正確後，在第一百次以極具說服力的語氣執行一個不可逆的錯誤動作。</p>
+
+          <section id="gap">
+            <span class="article-section-number">01</span>
+            <h2>企業買的不是自主性，而是可控性</h2>
+            <p>在消費場景裡，偶爾的幻覺只是一次無傷大雅的重新生成；在企業核心流程裡，一次錯誤的對外報價、未經授權的退款或誤刪權限，都可能引發合規審查與客戶流失。</p>
+            <blockquote>在關鍵業務系統裡，沒有邊界的自主性不是功能，而是風險。</blockquote>
+            <p>因此，企業評估智能體的核心指標正在改變。模型準確率只是入場券，真正推動採購決策的，是系統能否把不確定性限制在預先定義的規則護欄內，並讓每一次行動都可追溯、可解釋、可回滾。</p>
+          </section>
+
+          <section id="pillars">
+            <span class="article-section-number">02</span>
+            <h2>可信智能體的四層架構</h2>
+            <div class="moat-grid">
+              <div><b>01</b><h3>最小權限隔離</h3><p>將智能體的能力拆解為細粒度工具權限與金額上限，徹底切斷越權執行的路徑。</p></div>
+              <div><b>02</b><h3>確定性策略引擎</h3><p>在模型輸出與實際執行之間設置規則驗證層，所有關鍵狀態變更必須通過硬約束檢查。</p></div>
+              <div><b>03</b><h3>全鏈路可稽核性</h3><p>完整記錄每次決策的輸入依據、工具呼叫與推理軌跡，滿足金融與醫療級合規審查。</p></div>
+              <div><b>04</b><h3>可逆與熔斷機制</h3><p>為高風險操作設計預演模式、自動回滾與異常熔斷，把單點錯誤的影響半徑降到最低。</p></div>
+            </div>
+          </section>
+
+          <section id="rollout">
+            <span class="article-section-number">03</span>
+            <h2>漸進式放權：贏得生產權限的真實路徑</h2>
+            <p>最成功的智能體公司從不要求客戶第一天就開啟全自動模式。它們通常從「影子模式」起步：智能體在後台同步產出決策並與資深員工的實際操作對照，用數週的真實一致率建立信心。</p>
+            <p>隨後，系統逐步接管低風險、高重複的標準案件，將例外與高價值判斷留給人類覆核。每一次人工修正都會反哺策略與評測集，使信任隨運行時間自然複利，而不是靠銷售承諾說服。</p>
+            <blockquote>信任不是靠簡報贏得的，而是在影子模式裡用數千次無誤交接累積出來的。</blockquote>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>我們會問創始人的五個問題</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>你的智能體一旦判斷失誤，最壞的業務後果是什麼？系統如何限制影響半徑？</li>
+              <li><span>02</span>客戶從只讀試用到開啟自動執行，通常需要跨過哪幾個驗證里程碑？</li>
+              <li><span>03</span>哪些規則由確定性程式碼強制執行，而不是交給提示詞祈禱？</li>
+              <li><span>04</span>合規與稽核團隊能否在三分鐘內還原智能體做出某項決策的全部依據？</li>
+              <li><span>05</span>每一次人工介入如何自動轉化為系統下一次不再犯錯的防線？</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>邊界越清晰，智能體能承接的責任就越大。</h2>
+            <p>企業級智能體的終局不是取代人類治理，而是把治理寫進系統架構本身。我們尋找把安全工程、可稽核性與工作流程洞察視為核心產品力的創始人。</p>
+          </section>
+          <div class="article-signoff"><span>Mahayana Capital</span><span>與遠見者同行，共築偉大事業。</span></div>
+        </div>
+      </div>
+      <section class="article-author container-fluid" aria-label="文章作者"><div class="article-author-inner"><img src="../../../assets/img/team/junfeng-tan.jpg" alt="談俊峰肖像"><div class="article-author-copy"><span>文章作者</span><h2>談俊峰</h2><b>合夥人 · 人工智能</b><p>談俊峰與把智能系統應用於科學和產業複雜問題的技術創始人同行。</p></div><a href="../../../zh-tw/team/">認識團隊 ↗</a></div></section>
+      <nav class="article-next container-fluid" aria-label="更多洞見">
+        <span>下一篇洞見</span>
+        <a href="../industrial-software-rebirth/">工業軟體的重生：當製造現場進入即時決策時代 <b>↗</b></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="container-fluid" id="contact"><div class="footer-main"><p>偉大的旅程，<br/>從一次<span>對話</span>開始。</p><a class="nav-link" href="mailto:hello@mahayanacap.com">hello@mahayanacap.com ↗</a></div><div class="footer-bottom"><div class="brand footer-logo"><img class="site-logo" src="../../../assets/img/MAHAYANA_CAPITAL_logo_web_white_v2.png" alt="Mahayana Capital"></div><p>北京 · 上海 · 香港 · 紐約 · 舊金山</p><p>© 2026 Mahayana Capital Partners LLC</p></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../../assets/js/main.js"></script>
+</body>
+</html>

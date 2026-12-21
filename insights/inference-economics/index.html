@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Frontier training defined the first wave of AI capital. Durable software margins will be decided by the cost of every verified answer.">
+  <title>The Economics of Inference: When Compute Moves from Training to Delivery — MCP</title>
+  <link rel="canonical" href="https://www.mahayanacap.com/insights/inference-economics/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/MCP_favicon_32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/MCP_favicon_16x16.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/mahayanacap.css?v=20261028">
+</head>
+<body class="article-page">
+  <header class="site-header navbar navbar-expand-lg" data-bss-component="navbar"><a class="brand logo-link" href="../../#top" aria-label="MahayanaCap Home"><img class="site-logo" src="../../assets/img/MAHAYANA_CAPITAL_logo_web_white_v2.png" alt="Mahayana Capital"></a><nav class="nav-links navbar-nav ms-auto align-items-lg-center" aria-label="Main navigation"><a class="nav-link" href="../../#belief">Approach</a><a class="nav-link" href="../../#companies">Companies</a><a class="nav-link" href="../">Insights</a><a class="nav-link" href="../../markets/">Markets</a><a class="nav-link" href="../../team/">Team</a><a class="nav-cta" href="mailto:hello@mahayanacap.com">Partner With Us ↗</a><a class="nav-link lang-switch" href="../../zh-tw/insights/inference-economics/" aria-label="繁體中文版">中文（繁體）</a></nav><button class="menu-button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button></header>
+  <main>
+    <article>
+      <header class="article-hero container-fluid">
+        <a class="article-back" href="../">← All insights</a>
+        <div class="article-label">PERSPECTIVE · AI INFRASTRUCTURE</div>
+        <h1>The Economics of Inference: When Compute Moves from <em>Training to Delivery</em></h1>
+        <div class="article-deck">
+          <p>For three years, attention centered on massive training clusters. As AI moves into daily workflows, compute is shifting decisively toward inference—where latency, throughput, and unit cost define the new margin boundary of software.</p>
+          <div><span>Mahayana Research</span><span>December 2026 · 10 min read</span></div>
+        </div>
+      </header>
+      <figure class="article-lead-image">
+        <img src="../../assets/img/markets/ai-data-center.webp" alt="High-density AI data center server racks running inference workloads">
+        <figcaption>Training sets the capability ceiling; inference determines commercial scale.</figcaption>
+      </figure>
+      <div class="article-layout container-fluid">
+        <aside class="article-aside">
+          <span>IN THIS PERSPECTIVE</span>
+          <ol>
+            <li><a href="#shift">The compute shift</a></li>
+            <li><a href="#levers">Four cost levers</a></li>
+            <li><a href="#reality">Production friction</a></li>
+            <li><a href="#questions">Questions for founders</a></li>
+          </ol>
+        </aside>
+        <div class="article-body">
+          <p class="article-intro">Every infrastructure wave begins with capital expenditure headlines, yet industry structure is ultimately settled by marginal operating cost at scale. AI has reached that inflection point.</p>
+          <p>When an agent plans, retrieves context, invokes tools, and verifies its own output, a single completed workflow can consume dozens of times more compute than an early chat prompt. Inference is no longer a rounding error in hosting—it is the core cost of goods sold.</p>
+
+          <section id="shift">
+            <span class="article-section-number">01</span>
+            <h2>From one-time training to continuous delivery</h2>
+            <p>Training is a periodic R&amp;D investment; inference is a recurring operating cost that scales with every customer workflow. Once deployments move beyond pilots, teams quickly learn that pricing power depends less on a two-point benchmark lead than on delivering verified answers within strict latency budgets.</p>
+            <blockquote>In the AI era, inference efficiency is not a backend detail—it is the gross margin of the business.</blockquote>
+            <p>Just as important, inference workloads are deeply heterogeneous. Overnight batch summarization, midday customer spikes, and long-context audits place completely different demands on memory bandwidth, cache reuse, and hardware scheduling.</p>
+          </section>
+
+          <section id="levers">
+            <span class="article-section-number">02</span>
+            <h2>Four levers reshaping inference economics</h2>
+            <div class="moat-grid">
+              <div><b>01</b><h3>Model routing and tiering</h3><p>Match task complexity to the right model size dynamically instead of burning frontier compute on routine steps.</p></div>
+              <div><b>02</b><h3>Context and KV-cache reuse</h3><p>Keep shared instructions, enterprise context, and multi-turn state warm to eliminate redundant computation.</p></div>
+              <div><b>03</b><h3>Distillation and specialization</h3><p>Distill frontier reasoning traces into compact domain models for an order-of-magnitude cost drop in vertical workflows.</p></div>
+              <div><b>04</b><h3>Hardware-aware orchestration</h3><p>Pair quantization, speculative decoding, and heterogeneous scheduling to turn raw silicon into verified throughput.</p></div>
+            </div>
+          </section>
+
+          <section id="reality">
+            <span class="article-section-number">03</span>
+            <h2>Friction underestimated in production</h2>
+            <p>Teams often budget using headline token prices while overlooking retries, tail latency, and verification overhead. A model that looks half as expensive can end up costing far more per accepted answer if subtle formatting errors double human review.</p>
+            <p>The strongest infrastructure and application teams embed continuous evaluation directly into their routing layer—tracking pass rates, latency percentiles, and total cost of ownership on live traffic with the rigor of a trading desk.</p>
+            <blockquote>Compute is not priced per million tokens—it is priced per verified outcome.</blockquote>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>Five questions we ask founders</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>What is your true inference cost per verified customer outcome today?</li>
+              <li><span>02</span>If usage grows tenfold, do gross margins expand or compress under compute load?</li>
+              <li><span>03</span>Which steps genuinely require frontier models, and which can move to distilled or routed tiers?</li>
+              <li><span>04</span>How do you measure the hidden cost of tail latency, retries, and human fallback?</li>
+              <li><span>05</span>If inference drops another 50% tomorrow, what new product behavior becomes viable?</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>Mastering the inference curve defines the gravity of AI software.</h2>
+            <p>Compute is transitioning from a scarce research input into an always-on industrial utility. We back teams that combine model insight, systems engineering, and disciplined unit economics to turn every watt and millisecond into durable advantage.</p>
+          </section>
+          <div class="article-signoff"><span>Mahayana Capital</span><span>Backing bold founders. Building to endure.</span></div>
+        </div>
+      </div>
+      <section class="article-author container-fluid" aria-label="Article author"><div class="article-author-inner"><img src="../../assets/img/team/ravi-gupta.jpg" alt="Portrait of Ravi Gupta"><div class="article-author-copy"><span>WRITTEN BY</span><h2>Ravi Gupta</h2><b>Partner · AI</b><p>Ravi partners with founders building intelligent infrastructure, platforms, and products designed for reliability at global scale.</p></div><a href="../../team/">Meet the team ↗</a></div></section>
+      <nav class="article-next container-fluid" aria-label="More insights">
+        <span>NEXT PERSPECTIVE</span>
+        <a href="../agentic-trust/">The Trust Boundary for Agents: When Do Enterprises Hand Over Execution? <b>↗</b></a>
+      </nav>
+    </article>
+  </main>
+  <footer class="container-fluid" id="contact"><div class="footer-main"><p>Every great journey<br/>starts with a <span>conversation.</span></p><a class="nav-link" href="mailto:hello@mahayanacap.com">hello@mahayanacap.com ↗</a></div><div class="footer-bottom"><div class="brand footer-logo"><img class="site-logo" src="../../assets/img/MAHAYANA_CAPITAL_logo_web_white_v2.png" alt="Mahayana Capital"></div><p>Beijing · Shanghai · Hong Kong · New York · San Francisco</p><p>© 2026 Mahayana Capital Partners LLC</p></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>
