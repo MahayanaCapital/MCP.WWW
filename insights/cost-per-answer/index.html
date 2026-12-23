@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← All insights</a>
         <div class="article-label">AI</div>
         <h1>A Better Test for a Cheaper Chip</h1>
-        <div class="article-deck"><p>A procurement team has one afternoon with a new accelerator. Which jobs should it bring to the test?</p><div><span>Ravi Gupta</span><span>December 2026</span></div></div>
+        <div class="article-deck"><p>A procurement team has one afternoon with a new accelerator. Which jobs should it bring to the test?</p><div><span>Ravi Gupta</span><span>December 2026 · 8 min read</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../assets/img/insights/notes/cost-per-answer.webp?v=20261223b" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Bring the Monday queue</a></li><li><a href="#part4">Count accepted answers</a></li><li><a href="#part6">Find the crossover</a></li></ol></aside>
+        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Bring the Monday queue</a></li><li><a href="#part4">Count accepted answers</a></li><li><a href="#part6">Find the crossover</a></li><li><a href="#questions">Questions for founders</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>Bring the Monday queue</h2><p>Replay a busy hour in the order requests arrived. Keep the awkward mix of short questions and long documents. Sorting by length makes batching easier, but it also gives the test operator knowledge the production scheduler never had.</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>Count accepted answers</h2><p>Set a deadline and a quality threshold before the run. In a hypothetical trial, a $90 machine hour yields 900 usable answers. A $70 alternative yields 600. Each accepted answer costs ten cents on the first machine and nearly twelve on the second. Keep retries on the bill.</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>Find the crossover</h2><p>Run the same jobs overnight with a relaxed deadline. The ranking may reverse when the cheaper machine can fill larger batches. That gives the buyer a concrete routing rule to test before committing the whole fleet to one supplier.</p></section>
+          <p class="article-intro">With a new wave of inference accelerators and alternative cloud clusters entering the market, infrastructure teams receive tempting quotes every week: thirty percent cheaper per GPU-hour, higher theoretical TFLOPS on paper. Yet when a team has only one afternoon to trial a new chip, most default to running the vendor&#x27;s synthetic benchmark.</p>
+
+          <p>Synthetic benchmarks measure how fast silicon runs in an empty lab. They tell you almost nothing about what matters to your gross margin: the real dollar cost of every accepted answer delivered under production traffic.</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>Bring the Monday queue</h2>
+            <p>The most honest test of a new accelerator is to replay a busy Monday morning hour from production in the exact order requests arrived. Keep the awkward mix of twenty-word chat prompts, ten-thousand-token document audits, and multi-turn tool calls colliding in the same window.</p>
+            <blockquote>Sorting prompts by length before benchmarking measures slide-deck throughput, not Monday-morning reality.</blockquote>
+            <p>Benchmark operators love sorting test prompts by length so the hardware can pack tidy batches. That makes throughput charts look impressive, but it hands the test harness foresight a production scheduler never possesses—and hides the memory fragmentation and queueing jitter real users actually feel.</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>Count accepted answers</h2>
+            <p>Lock in your latency ceiling (both time-to-first-token and P95 completion time) and quality threshold before starting the clock. Any response that misses the deadline, fails schema validation, or drops below accuracy bars due to aggressive quantization counts as zero.</p>
+            <p>Run the simple math: in a trial, a $90 machine hour delivers 900 usable answers inside SLA, while a $70 alternative stalls on memory bandwidth and delivers 600. Each accepted answer costs ten cents on the pricier machine and nearly twelve cents on the cheaper one. Whenever timeouts or malformed outputs trigger automatic retries—or fallback calls to a frontier model—keep every cent of those retries on the bill.</p>
+            <div class="moat-grid"><div><b>01</b><h3>Replay Arrival Order</h3><p>Preserve live bursts and mixed prompt lengths instead of pre-sorting queues to flatter batch efficiency.</p></div><div><b>02</b><h3>Enforce Hard SLAs</h3><p>Exclude late or low-quality completions from the denominator so only usable answers earn credit.</p></div><div><b>03</b><h3>Bill Retries &amp; Fallbacks</h3><p>Include automatic retry compute and fallback traffic routed to primary GPUs when quantization degrades output.</p></div><div><b>04</b><h3>Watch P95/P99 Tail Latency</h3><p>Average speed hides queueing spikes; verify tail latency holds steady under peak concurrency.</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>Find the crossover</h2>
+            <p>A cheaper chip that loses the daytime interactive race is not necessarily the wrong purchase. Replay the exact same workload with a relaxed overnight deadline. When the lower-cost accelerator can safely accumulate larger batches without tripping latency alarms, the cost-per-answer ranking often flips completely.</p>
+            <blockquote>A cheaper chip rarely replaces your fastest cluster—but routed to the right batch tier, it can cut your compute bill dramatically.</blockquote>
+            <p>That crossover point turns procurement from an all-or-nothing bet into an architectural advantage. Before committing an entire fleet to one vendor, the buyer can validate a concrete daytime-versus-overnight routing rule—sending latency-sensitive traffic to premium silicon and batch workloads to cheaper iron.</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>Five questions we ask founders</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>Did your last hardware evaluation replay a live peak-hour request queue, or rely on vendor synthetic benchmarks?</li>
+              <li><span>02</span>Do you manage inference spend by headline cost per million tokens, or by fully loaded cost per accepted answer?</li>
+              <li><span>03</span>When enabling FP8 or INT4 quantization, how much did downstream validation failures and retries rise?</li>
+              <li><span>04</span>What share of your compute workload is asynchronous or latency-tolerant enough to route onto lower-cost accelerators?</li>
+              <li><span>05</span>Can your serving layer dynamically split traffic across heterogeneous hardware by deadline and cost?</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>Smart procurement matches every workload to the right silicon.</h2>
+            <p>Winning inference economics is not about chasing the lowest hourly GPU quote on a spreadsheet. Teams that test against live queues, count only accepted outputs, and route traffic across latency tiers turn compute infrastructure into a lasting margin advantage.</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>Backing bold founders. Building to endure.</span></div>
         </div>
       </div>

@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← All insights</a>
         <div class="article-label">AI</div>
         <h1>Can You Switch Models by Friday?</h1>
-        <div class="article-deck"><p>A second supplier looks reassuring on a slide. Try sending it a real queue of work.</p><div><span>Peili Jiang</span><span>December 2026</span></div></div>
+        <div class="article-deck"><p>A second supplier looks reassuring on a slide. Try sending it a real queue of work.</p><div><span>Peili Jiang</span><span>December 2026 · 8 min read</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../assets/img/insights/notes/model-exit.webp?v=20261223b" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Pick an awkward task</a></li><li><a href="#part4">Replay the consequences</a></li><li><a href="#part6">Keep a switching budget</a></li></ol></aside>
+        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Pick an awkward task</a></li><li><a href="#part4">Replay the consequences</a></li><li><a href="#part6">Keep a switching budget</a></li><li><a href="#questions">Questions for founders</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>Pick an awkward task</h2><p>Consider an invoice reader that returns a blank when a tax number is missing. A replacement model writes “unknown” instead. Both answers make sense to a human. Only the blank routes the invoice to a reviewer.</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>Replay the consequences</h2><p>Run a copy of last week’s queue with external actions disabled. Compare the payments that would have been released, the exceptions created and the minutes of review required. Each difference points to a dependency worth documenting.</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>Keep a switching budget</h2><p>Record the engineering hours required to restore the original routing. Repeat after the next product release. If that number doubles, the team has learned something important about the true cost of its latest features.</p></section>
+          <p class="article-intro">Almost every enterprise AI architecture slide includes a comforting backup box: a primary model vendor wired to production, and a neat dotted line pointing to a second provider or open-weight fallback to reassure boards and buyers that vendor lock-in is under control.</p>
+
+          <p>Yet a dotted line on a diagram never equals real portability. If your primary model provider hikes pricing, throttles capacity, or shifts safety policies this afternoon, could your engineering team actually move production traffic by Friday?</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>Pick an awkward task</h2>
+            <p>Do not test model portability with polite summarization prompts. Hand the backup provider an awkward workflow wired directly into downstream automation. Consider an invoice reader that returns a blank string whenever a tax ID is unreadable or missing.</p>
+            <blockquote>Model swaps rarely fail because the replacement is unintelligent—they fail because it answers in a format humans understand and downstream code misreads.</blockquote>
+            <p>When you feed the exact same documents to a replacement model, it helpfully writes “unknown” or “N/A” instead. Both answers make perfect sense to a human accountant—yet your downstream rules engine routes only blank fields to manual review. Suddenly, incomplete invoices sail straight past exception queues toward payout.</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>Replay the consequences</h2>
+            <p>Comparing text similarity between two models misses the real operational blast radius. Take a full copy of last week&#x27;s production queue, disable external payouts or writes, and replay the entire downstream pipeline end to end on the replacement model.</p>
+            <p>Then compare the operational side effects line by line: which payments would have been released erroneously, which clean orders triggered false exceptions, and how many extra minutes of human review piled up. Every discrepancy exposes a hidden dependency buried in prompts, regex parsers, or implicit schema habits.</p>
+            <div class="moat-grid"><div><b>01</b><h3>Enforce Strict Schemas</h3><p>Bind model outputs to typed JSON contracts and explicit null rules so downstream code never relies on prose quirks.</p></div><div><b>02</b><h3>Maintain a Replay Queue</h3><p>Keep a living sample of messy edge cases and missing fields that every candidate model must clear end to end.</p></div><div><b>03</b><h3>Track Routing Drift</h3><p>Audit downstream approval rates, exception queues, and review minutes—not just aggregate accuracy scores.</p></div><div><b>04</b><h3>Drill Live Failover</h3><p>Route a small live slice to the backup provider quarterly so credentials, quotas, and parsers stay battle-tested.</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>Keep a switching budget</h2>
+            <p>Record the exact engineering hours required to restore original routing fidelity—prompt rewrites, parser fixes, and regression checks. That number is your real switching budget today.</p>
+            <blockquote>An untested fallback architecture almost never boots cleanly on the Friday you actually need it.</blockquote>
+            <p>Repeat the drill after your next major product release. If the hours needed to swap models double from three days to two weeks, leadership gains an invaluable governance signal: new features are quietly entangling the product with one vendor&#x27;s idiosyncrasies. Measuring switching cost lets you decide deliberately where deep coupling is worth the edge—and where it is accidental debt.</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>Five questions we ask founders</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>If your primary model vendor throttled capacity or raised prices today, how many hours would a safe production cutover actually take?</li>
+              <li><span>02</span>Do your model evaluations replay downstream routing, holds, and review queues, or stop at text-level benchmarks?</li>
+              <li><span>03</span>How many implicit formatting habits—blank fields, casing, tool-call order—silently couple your codebase to one provider?</li>
+              <li><span>04</span>Over the past two product releases, have the engineering hours required to switch models shrunk or doubled?</li>
+              <li><span>05</span>Which parts of your product genuinely benefit from deep vendor coupling, and which should remain strictly portable?</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>Real model portability lives in replay tests, not architecture slides.</h2>
+            <p>With foundation-model leadership still shifting every quarter, genuine exit optionality protects both gross margins and uptime. Teams that regularly replay live queues against backup providers keep negotiating leverage in their own hands.</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>Backing bold founders. Building to endure.</span></div>
         </div>
       </div>

@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← All insights</a>
         <div class="article-label">Markets</div>
         <h1>Who Has Time to Get the Software Live?</h1>
-        <div class="article-deck"><p>Signing twelve customers at once does not give you twelve implementation slots. Find the person each launch depends on.</p><div><span>Fangwei Jiang</span><span>December 2026 · 2026-12-22</span></div></div>
+        <div class="article-deck"><p>Signing twelve customers at once does not give you twelve implementation slots. Find the person each launch depends on.</p><div><span>Fangwei Jiang</span><span>December 2026 · 2026-12-22 · 8 min read</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../assets/img/insights/notes/software-rollout-capacity.webp" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Estimate capacity in weekly hours</a></li><li><a href="#part4">Measure the step that actually gets faster</a></li><li><a href="#part6">Match the launch promise to available time</a></li></ol></aside>
+        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Estimate capacity in weekly hours</a></li><li><a href="#part4">Measure the step that actually gets faster</a></li><li><a href="#part6">Match the launch promise to available time</a></li><li><a href="#questions">Questions for founders</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>Estimate capacity in weekly hours</h2><p>Suppose a software vendor has a migration engineer with 30 hours a week for customer work. Each new account takes about ten hours of manual reconciliation. Sales can sign five accounts a week, but the engineer can finish only about three migrations. After four weeks, eight customers could be waiting.</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>Measure the step that actually gets faster</h2><p>Track reconciliation hours and distinguish routine field matching from exceptions that need a customer decision. If a tool cuts reconciliation from ten hours to six per account, the same 30 hours can cover five accounts. If the real delay comes from waiting for approvals, faster migration tooling may do little to move the launch date.</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>Match the launch promise to available time</h2><p>Put new contracts and available migration slots on the same weekly calendar. For an account with messy data, estimate the work from a small sample before promising a launch date. Track the time from signature to go-live and the reason for each missed date. That record tells you whether to hire, improve a tool or change the commitments you make.</p></section>
+          <p class="article-intro">Closing twelve enterprise contracts at quarter-end feels like a breakthrough on the sales leaderboard. For the implementation and customer success team, however, signing twelve customers at once never creates twelve parallel launch slots.</p>
+
+          <p>In enterprise software, a signed order form is only the starting line. Net dollar retention and multi-year expansion depend on how quickly a customer reaches live production value—and launch velocity is almost always governed by the single scarce person every rollout touches.</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>Estimate capacity in weekly hours</h2>
+            <p>Suppose a software vendor has a migration engineer with 30 productive hours a week for customer launches after internal meetings and escalations. If each new account requires roughly ten hours of manual reconciliation and data cleanup, the team can finish only about three migrations a week—even when sales is closing five.</p>
+            <blockquote>Sales pipelines measure booked revenue; rollout capacity measures the real weekly hours of your scarcest specialist.</blockquote>
+            <p>That arithmetic is easy to miss in a CRM pipeline. After week one, only two accounts are waiting. After four weeks, eight paying customers are stuck in a queue. By the time leadership notices complaints about slow onboarding, engineers are already firefighting, cutting corners on data hygiene and planting the seeds of future churn.</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>Measure the step that actually gets faster</h2>
+            <p>When onboarding queues build up, founders instinctively reach for two levers: hire more implementation managers or build automation scripts. Before spending on either, track reconciliation hours carefully and separate routine field matching from exceptions that require a customer executive to make a policy decision.</p>
+            <p>If better tooling cuts manual reconciliation from ten hours to six per account, the same 30 weekly hours suddenly cover five launches and the queue clears. But if the real delay comes from waiting two weeks for the buyer&#x27;s finance or IT lead to sign off on permissions, doubling the speed of internal migration scripts will barely move the go-live date.</p>
+            <div class="moat-grid"><div><b>01</b><h3>Locate the Bottleneck</h3><p>Identify the exact specialist—migration engineer, security reviewer, or solutions architect—whose calendar caps weekly launches.</p></div><div><b>02</b><h3>Split Work vs. Wait Time</h3><p>Log internal engineering effort separately from customer approval delays so communication friction is never misdiagnosed as a tooling gap.</p></div><div><b>03</b><h3>Sample Before Promising</h3><p>For accounts with messy legacy data, run a 5% sample migration before locking in a fixed go-live date.</p></div><div><b>04</b><h3>Guard Scope Boundaries</h3><p>Define what standard onboarding covers so informal custom requests do not silently drain launch capacity.</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>Match the launch promise to available time</h2>
+            <p>Disciplined SaaS organizations never let sales promise go-live dates in a vacuum. Put newly signed contracts and available migration slots on the same weekly capacity calendar so account executives see real launch windows during negotiation.</p>
+            <blockquote>Unlaunched ARR is just borrowed credibility; revenue only compounds once the software runs inside daily workflows.</blockquote>
+            <p>Track two metrics relentlessly: median days from signature to live production, and the root cause of every missed launch date. That ledger ends internal finger-pointing and shows clearly whether the highest-return move is hiring, productizing migration tools, or resetting customer expectations.</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>Five questions we ask founders</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>Which specific role or review step is the unavoidable capacity bottleneck in every new customer rollout?</li>
+              <li><span>02</span>What was your median days from contract signature to live production last quarter, and how much of that was customer wait time?</li>
+              <li><span>03</span>Can account executives see live implementation slot availability before committing to a launch date?</li>
+              <li><span>04</span>What share of onboarding hours goes to repetitive data mapping that should be eliminated inside the product?</li>
+              <li><span>05</span>If new bookings doubled next quarter, where would your implementation queue break first?</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>Rollout velocity sets the real speed limit of enterprise software.</h2>
+            <p>Compounding B2B companies treat implementation capacity as a first-class operating metric rather than an afterthought to sales. When every signed deal converts predictably into live production usage, retention and referrals turn into a durable flywheel.</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>Backing bold founders. Building to endure.</span></div>
         </div>
       </div>

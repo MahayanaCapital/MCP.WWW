@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← 全部洞見</a>
         <div class="article-label">人工智能</div>
         <h1>便宜的晶片，如何驗算？</h1>
-        <div class="article-deck"><p>採購團隊只有一個下午能試用新加速器。該帶哪些工作去測試？</p><div><span>Ravi Gupta</span><span>2026 年 12 月</span></div></div>
+        <div class="article-deck"><p>採購團隊只有一個下午能試用新加速器。該帶哪些工作去測試？</p><div><span>Ravi Gupta</span><span>2026 年 12 月 · 8 分鐘</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../../assets/img/insights/notes/cost-per-answer.webp?v=20261223b" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>文章導覽</span><ol><li><a href="#part2">帶上週一的工作佇列</a></li><li><a href="#part4">只計算驗收合格的回答</a></li><li><a href="#part6">找出交會點</a></li></ol></aside>
+        <aside class="article-aside"><span>本文內容</span><ol><li><a href="#part2">帶上週一的工作佇列</a></li><li><a href="#part4">只計算驗收合格的回答</a></li><li><a href="#part6">找出交會點</a></li><li><a href="#questions">給創始人的問題</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>帶上週一的工作佇列</h2><p>照請求抵達的次序重播繁忙的一小時。保留短問題和長文件交錯的麻煩情況。按長度排序方便批次處理，卻讓測試人員事先知道正式排程系統無法預知的資訊。</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>只計算驗收合格的回答</h2><p>測試前先訂好時間與品質門檻。假設一台機器每小時九十美元，交出九百個合格回答。另一台七十美元，交出六百個。前者每個回答花十美分，後者接近十二美分。重試的支出也要入帳。</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>找出交會點</h2><p>夜間放寬時限，重跑同一批工作。當低價機器能湊足更大的批次，排名可能反轉。採購方就能先測試白天與夜間如何分配工作，再決定是否把所有訂單交給一家供應商。</p></section>
+          <p class="article-intro">隨著新一代 AI 推理加速器與異構算力供應商湧現，採購與基礎設施團隊每週都會收到極具誘惑力的報價單：每小時租賃費便宜兩到三成、紙面峰值算力（TFLOPS）更高。然而，當團隊只有一個下午能把新晶片接上測試環境時，多數人跑的卻是供應商準備好的合成基準測試。</p>
+
+          <p>合成基準測試只能告訴你晶片在實驗室理想狀態下的極限速度，卻無法告訴你它放進真實生產環境後，每交付一個讓客戶滿意的合格答案，究竟要花多少錢。</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>帶上週一的工作佇列</h2>
+            <p>要驗算一顆新晶片，最誠實的方法是直接從生產環境截取週一上午最繁忙的一小時流量，嚴格按照請求抵達的原始次序重播。務必保留那些令排程器頭疼的真實混合負載：幾十個字的短問答、數萬字的長合約審計、以及多輪工具呼叫交錯湧入。</p>
+            <blockquote>把測試請求按長度排好隊再跑分，測出來的是簡報上的理想吞吐，而不是週一早高峰的真實體驗。</blockquote>
+            <p>許多評測人員習慣先把測試集按字數長度排序，方便硬體湊滿整齊的批次（Batch）。這種做法確實能讓吞吐量數字變得非常漂亮，卻等於給測試人員開了上帝視角——真實線上的排程系統永遠無法預知下一秒會進來什麼長度的請求，也無法為了一張好看的報表讓正在等待的用戶乾等。</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>只計算驗收合格的回答</h2>
+            <p>在按下測試開始鍵之前，必須先把業務可接受的延遲上限（例如首字延遲 TTFT 與總完成時間 P95）以及品質驗收門檻寫死。任何超過時限、格式解析失敗、或因激進量化導致準確率跌破紅線的輸出，都必須計為無效交付。</p>
+            <p>做一道簡單的帳：假設一台高階機器每小時成本九十美元，在嚴格門檻內交出九百個合格回答；另一台便宜的替代機器每小時七十美元，卻因為記憶體頻寬受限、長尾延遲超標，只交出六百個合格回答。算下來，前者每個合格回答只要十美分，後者反而接近十二美分。如果超時或格式錯誤還觸發了自動重試，重試消耗的算力也必須老實記在同一張帳單上。</p>
+            <div class="moat-grid"><div><b>01</b><h3>原始到達次序重播</h3><p>保留真實流量中的長短文本混合與突發尖峰，不預先排序以檢驗排程器與記憶體管理上限。</p></div><div><b>02</b><h3>硬性 SLA 過濾</h3><p>將超時請求與品質不達標的輸出剔除出分子，只按驗收合格的最終交付量分攤硬體成本。</p></div><div><b>03</b><h3>計入重試與回退成本</h3><p>把量化精度下降或超時觸發的重試、以及回退至昂貴主模型的開銷全額計入總成本。</p></div><div><b>04</b><h3>監控長尾 P99 延遲</h3><p>平均延遲往往掩蓋排隊抖動，必須檢驗高負載下 P95/P99 是否仍滿足互動式產品體驗。</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>找出交會點</h2>
+            <p>不過，在白天互動高峰落敗的低價晶片，未必沒有用武之地。把完全相同的一批工作留到夜間或離線批次視窗，把延遲時限放寬到幾分鐘甚至一小時，再重跑一次驗算。當便宜的機器不再受限於嚴苛的即時回應，能夠安穩湊足更大的批次時，單位成本的排名往往會徹底反轉。</p>
+            <blockquote>便宜的晶片未必能取代昂貴的晶片，但它很可能在離線批次裡替你省下四成算力帳單。</blockquote>
+            <p>這正是基礎設施採購最聰明的策略：不要把晶片選型變成非黑即白的單選題，而是透過「即時高峰 vs. 離線批次」的雙場景測試，找出兩類硬體的性價比交會點。採購方因此能先驗證白天與夜間的混合路由規則，再決定如何分配長期算力合約。</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>我們會問創始人的五個問題</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>你上次評估新推理硬體時，是用供應商提供的合成基準，還是重播了真實早高峰的混合請求佇列？</li>
+              <li><span>02</span>你的成本指標是「每百萬 Token 標價」，還是扣除超時與重試後的「每個合格回答成本」？</li>
+              <li><span>03</span>當開啟 FP8 或 INT4 量化以換取吞吐時，下游業務的自動驗收通過率與重試率變化了多少？</li>
+              <li><span>04</span>你的工作負載中，有多少比例屬於對延遲不敏感的夜間或非同步任務，可以路由到更具性價比的硬體？</li>
+              <li><span>05</span>如果在未來六個月引入第二家算力供應商，你的路由層是否具備按延遲與成本動態分流的能力？</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>算力採購的終點，是讓每一類任務流向最划算的矽片。</h2>
+            <p>決定 AI 企業毛利率的，不只是談判桌上的單卡折扣，而是把真實生產佇列、嚴格驗收標準與智慧路由結合起來的工程紀律。算清每個合格回答的真實帳本，算力才能真正從成本黑洞變成競爭優勢。</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>與遠見者同行，共築偉大事業。</span></div>
         </div>
       </div>

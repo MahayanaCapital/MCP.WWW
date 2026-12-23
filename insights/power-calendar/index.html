@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← All insights</a>
         <div class="article-label">Energy</div>
         <h1>The Date a Data Center Can Switch On</h1>
-        <div class="article-deck"><p>Two sites offer the same power at the same price. One can deliver it in stages. The other promises it all at once, a year later.</p><div><span>Ravi Gupta</span><span>December 2026</span></div></div>
+        <div class="article-deck"><p>Two sites offer the same power at the same price. One can deliver it in stages. The other promises it all at once, a year later.</p><div><span>Ravi Gupta</span><span>December 2026 · 8 min read</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../assets/img/insights/notes/power-calendar.webp?v=20261223b" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Draw three calendars</a></li><li><a href="#part4">Price the first room</a></li><li><a href="#part6">Rehearse a delay</a></li></ol></aside>
+        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Draw three calendars</a></li><li><a href="#part4">Price the first room</a></li><li><a href="#part6">Rehearse a delay</a></li><li><a href="#questions">Questions for founders</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>Draw three calendars</h2><p>Imagine a developer with a lease, a transformer order and a customer reservation. The lease starts in March, delivery is pencilled in for July and the customer can walk away in August. A single opening date hides the month in which the project has almost no room for error.</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>Price the first room</h2><p>An early room earns its keep only if a tenant can use it. Ask the engineer to draw the smallest section with independent cooling, backup power and network access. Then ask the tenant whether that section can take a real workload. Compare the two drawings before valuing an early start.</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>Rehearse a delay</h2><p>Move the transformer delivery back ninety days. Mark the rent due, the deposits at risk and the machines sitting in storage. The most valuable concession in the lease might be a start date tied to an electrical acceptance test.</p></section>
+          <p class="article-intro">In the race to build AI infrastructure, land and capital are no longer the scarcest inputs—a dependable energization date is. Developers routinely weigh two sites offering identical megawatts at virtually the same tariff.</p>
+
+          <p>The sole difference hides in the delivery calendar: one site promises phased power blocks starting early, while the other delivers full capacity in one lump a year later. Pricing that difference requires looking past a single headline opening date and auditing the interlocking schedules underneath.</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>Draw three calendars</h2>
+            <p>Imagine a data-center developer juggling three commitments: a shell lease, a high-voltage transformer order, and a cornerstone tenant reservation. The lease starts in March, transformer delivery is penciled in for July, and the customer gains a walk-away right in August.</p>
+            <blockquote>A single opening date hides the narrow month in which a project has almost no room for error.</blockquote>
+            <p>A single target opening date conceals the one month where the entire project has zero margin for error. A three-week factory slip or utility interconnection backlog immediately turns an ambitious timeline into stranded rent and lost anchor revenue. Putting lease milestones, long-lead equipment, and customer exit rights on one shared calendar exposes where risk actually concentrates.</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>Price the first room</h2>
+            <p>Phased energization always sounds superior on paper, yet an early power block only earns its keep if a tenant can deploy real workloads inside it. A common pitfall is energizing phase one before redundant cooling, backup generation, or fiber diversity is ready—leaving an early room that no enterprise customer can occupy.</p>
+            <p>Before paying extra for phased delivery, ask the electrical engineer to draw the smallest self-contained hall with independent cooling, backup power, and network paths. Then ask the prospective tenant to draw the smallest footprint capable of running a real training or inference cluster. Overlay those two drawings to see what an early start is genuinely worth.</p>
+            <div class="moat-grid"><div><b>01</b><h3>Verify Long-Lead Gear</h3><p>Anchor schedules to confirmed factory build slots for transformers, switchgear, and generators—not broker estimates.</p></div><div><b>02</b><h3>Define Minimum Viable Hall</h3><p>Confirm phase-one power aligns with independent cooling, fire suppression, backup generation, and fiber.</p></div><div><b>03</b><h3>Tie Rent to Utility Sign-Off</h3><p>Distinguish shell completion from formal utility energization so delays do not trigger dead-weight lease payments.</p></div><div><b>04</b><h3>Model Net Phasing Value</h3><p>Weigh earlier lease cash flows against higher phased construction costs and temporary distribution overhead.</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>Rehearse a delay</h2>
+            <p>Before signing the final lease and equipment contracts, stress-test the model by sliding transformer delivery back ninety days. Mark every dollar exposed during that quarter: base rent coming due, customer deposits at risk of cancellation, and purchased GPUs sitting in bonded storage depreciating.</p>
+            <blockquote>In a power-constrained market, the most valuable clause in a lease is often tying rent commencement to electrical acceptance.</blockquote>
+            <p>That rehearsal frequently shifts negotiation priorities. The most valuable concession in a data-center lease is often not a minor break on rent per square foot—it is tying the rent commencement date directly to passing the electrical acceptance test.</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>Five questions we ask founders</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>Have you plotted lease commencement, long-lead switchgear delivery, and customer walk-away dates on a single calendar?</li>
+              <li><span>02</span>Does phase one of a staged site deliver the cooling, backup power, and minimum cluster footprint a real tenant requires?</li>
+              <li><span>03</span>If transformer delivery or utility sign-off slips ninety days, what is your exact exposure in dead rent and idle hardware?</li>
+              <li><span>04</span>Are your lease and customer agreements tied to formal electrical acceptance testing rather than fixed calendar dates?</li>
+              <li><span>05</span>What is the maximum phased-construction premium justified by bringing usable power online six months sooner?</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>Pricing power in AI infrastructure belongs to those who deliver predictable energization.</h2>
+            <p>Building compute capacity is ultimately an exercise in calendar engineering. Developers and operators who verify long-lead bottlenecks, validate usable phase-one footprints, and align contract triggers with utility acceptance turn power certainty into compounding returns.</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>Backing bold founders. Building to endure.</span></div>
         </div>
       </div>

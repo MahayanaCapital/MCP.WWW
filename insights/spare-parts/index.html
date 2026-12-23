@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← All insights</a>
         <div class="article-label">Markets</div>
         <h1>The Price of a Spare Part</h1>
-        <div class="article-deck"><p>A factory has two identical pumps and room for one spare. Where should it sit?</p><div><span>Carl Eschenbach</span><span>December 2026</span></div></div>
+        <div class="article-deck"><p>A factory has two identical pumps and room for one spare. Where should it sit?</p><div><span>Carl Eschenbach</span><span>December 2026 · 8 min read</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../assets/img/insights/notes/spare-parts.webp?v=20261223b" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Map the stoppage</a></li><li><a href="#part4">Time the repair</a></li><li><a href="#part6">Test the service contract</a></li></ol></aside>
+        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Price the stoppage first</a></li><li><a href="#part4">Time the clock to good output</a></li><li><a href="#part6">Test the service promise</a></li><li><a href="#questions">Questions for founders</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>Map the stoppage</h2><p>One pump feeds a tank with eight hours of reserve. The other feeds a line that stops the instant pressure falls. A purchasing report gives each pump the same replacement cost. A night supervisor knows exactly which one to worry about.</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>Time the repair</h2><p>Start a stopwatch when the alarm sounds. Include the call to the warehouse, the wait for a key and the search for a qualified technician. Stop when the first acceptable unit comes off the line. A spare behind a locked door can be hours away.</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>Test the service contract</h2><p>Ask a prospective service provider to walk through a failure at two in the morning. A stocked van and a named technician may justify a premium. A promise to answer the phone in ten minutes leaves the hardest part of the repair unpriced.</p></section>
+          <p class="article-intro">A continuous manufacturing plant runs two identical industrial pumps—same model, same specs, same replacement cost—yet this year&#x27;s maintenance budget covers only one spare. Which line should get it?</p>
+
+          <p>On an asset register, both pumps look interchangeable. On the plant floor, however, the true price of a spare part has nothing to do with its invoice value and everything to do with the cost of the downtime it prevents.</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>Price the stoppage first</h2>
+            <p>Walk down to the two lines. One pump feeds a surge tank holding eight hours of buffer inventory, giving maintenance an entire shift to react if it fails. The other feeds the main production line directly: the moment pressure drops, the whole line halts and work-in-process material inside the pipes risks scrapping.</p>
+            <blockquote>Two pumps carry the exact same replacement cost on the balance sheet, yet only one can shut down the entire factory.</blockquote>
+            <p>On a procurement spreadsheet both pumps carry the exact same replacement figure, yet their operational risk profiles are worlds apart. The night-shift supervisor does not need a consultant to know which pump keeps him awake. Spare-parts allocation should always be ranked by hourly downtime loss, never by equipment purchase price.</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>Time the clock to good output</h2>
+            <p>Plants frequently own the right spare part and still lose half a day of production because they mismeasure recovery time. If a critical pump sits at a regional warehouse across town—or inside a locked cage whose key goes home with the day-shift clerk—that spare effectively does not exist at two in the morning.</p>
+            <p>Start the clock the instant the alarm sounds. Include calling the on-call lead, unlocking stores, locating a certified technician, swapping and calibrating the unit, and warming the line back up—and stop the timer only when the first passing unit comes off the line. One locked door can quietly turn a stocked spare into hundreds of thousands of dollars of lost output.</p>
+            <div class="moat-grid"><div><b>01</b><h3>Rank by Downtime Cost</h3><p>Prioritize on-site spares by hourly lost margin, scrap exposure, and customer penalties rather than unit price.</p></div><div><b>02</b><h3>Measure Alarm-to-Output MTTR</h3><p>Time recovery from fault alert to first conforming product, exposing access, dispatch, and calibration delays.</p></div><div><b>03</b><h3>Remove Non-Technical Waits</h3><p>Ensure 24/7 authorized access to critical spares so a missing key or approval form never stalls a line.</p></div><div><b>04</b><h3>Audit Real Service SLAs</h3><p>Distinguish call-answer guarantees from parts-in-hand arrival and restoration commitments.</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>Test the service promise</h2>
+            <p>When outsourcing critical spares and maintenance to an OEM or third-party vendor, look past a brochure promising “rapid response.” Sit the vendor down and rehearse a breakdown at two o&#x27;clock on a Sunday morning.</p>
+            <blockquote>A ten-minute callback guarantee sounds reassuring, but if the spare part sits three hundred miles away, the contract has not bought you time.</blockquote>
+            <p>Ask three concrete questions: where is the nearest stocked part sitting tonight, who holds the key to load it onto a truck, and how far away does the guaranteed on-call technician live? A stocked service van with a committed technician is worth a meaningful premium; a contract that guarantees only a ten-minute phone answer leaves the slowest half of the repair completely uncovered.</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>Five questions we ask founders</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>Is your spare-parts budget allocated by equipment purchase value, or by hourly downtime loss and buffer duration?</li>
+              <li><span>02</span>Across your last three unplanned stoppages, how much alarm-to-output time was spent waiting on keys, parts, or personnel?</li>
+              <li><span>03</span>Do zero-buffer single points of failure have 24/7 accessible on-site spares and rehearsed swap procedures?</li>
+              <li><span>04</span>Do your vendor SLAs enforce parts-in-hand restoration times, or merely initial phone acknowledgment?</li>
+              <li><span>05</span>If your primary maintenance partner walked through a 2:00 a.m. Sunday failure drill today, where would the chain break first?</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>Spares do not buy steel—they buy predictable recovery time.</h2>
+            <p>Across heavy manufacturing, energy, and compute infrastructure, operating margins are often won or lost in how cleanly teams prevent and contain unplanned downtime. Pricing stoppage risk honestly and stress-testing 2:00 a.m. recovery turns maintenance from an overhead line into a competitive advantage.</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>Backing bold founders. Building to endure.</span></div>
         </div>
       </div>

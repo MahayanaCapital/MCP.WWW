@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← 全部洞見</a>
         <div class="article-label">人工智能</div>
         <h1>AI 客服何時才算解決了一個問題？</h1>
-        <div class="article-deck"><p>顧客申請退款，機器人幾秒內就關了工單。三天後，顧客又打來電話。哪一次處理可以列入帳單？</p><div><span>Ravi Gupta</span><span>2026 年 12 月</span></div></div>
+        <div class="article-deck"><p>顧客申請退款，機器人幾秒內就關了工單。三天後，顧客又打來電話。哪一次處理可以列入帳單？</p><div><span>Ravi Gupta</span><span>2026 年 12 月 · 8 分鐘</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../../assets/img/insights/notes/counting-resolutions.webp?v=20261223b" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>文章導覽</span><ol><li><a href="#part2">跟著退款走</a></li><li><a href="#part4">給工單一段觀察期</a></li><li><a href="#part6">翻開例外清單</a></li></ol></aside>
+        <aside class="article-aside"><span>本文內容</span><ol><li><a href="#part2">跟著退款走</a></li><li><a href="#part4">給工單一段觀察期</a></li><li><a href="#part6">翻開例外清單</a></li><li><a href="#questions">給創始人的問題</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>跟著退款走</h2><p>假設零售商在測試兩個客服系統。第一個迅速發出措辭得體的確認信。第二個向支付平台核對，發現信用卡過期，請顧客另選退款方式。第二段對話花得更久。若按處理時間排名，第一個系統就會勝出。</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>給工單一段觀察期</h2><p>合約可以約定，支付平台確認入帳後才計費，再留七天對帳。同一訂單因同一原因再次求助，就沖回費用。若顧客問的是另一個包裹，原費用仍然成立。這幾句約定會決定產品團隊下一步開發什麼。</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>翻開例外清單</h2><p>續約時，抽查十件系統主動轉交人工的個案。如果棘手的退款仍全靠人手，零售商雖然省下幾分鐘，晚班人力卻一個也不能少。請主管指出可以調整的班次，再拿排班表核對。</p></section>
+          <p class="article-intro">「按結果付費（Outcome-based Pricing）」是這一年企業級 AI 最熱門的商業模式。聽起來無懈可擊：AI 客服每獨立解決一張工單，客戶才付一筆費用。但當顧客申請退款、機器人幾秒內關閉工單，三天後顧客又氣沖沖地打來電話追問款項去向時，真正的難題出現了——這兩次互動裡，究竟哪一次可以放進帳單？</p>
+
+          <p>在成果經濟裡，誰掌握了「問題已解決」的定義權，誰就決定了產品團隊的演算法優化方向，也決定了客戶這筆預算究竟是在買真實的降本增效，還是在買漂亮的看板數字。</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>跟著退款走</h2>
+            <p>假設一家大型零售商正在對比兩套 AI 客服系統。面對一筆退款請求，第一個系統在十五秒內發出一封措辭得體、禮貌周到的確認信，隨即把工單標記為「已解決」；第二個系統則主動呼叫支付平台介面核對原路退回狀態，發現顧客原本使用的信用卡已經過期，於是停下來引導顧客驗證身分並另選收款方式。</p>
+            <blockquote>只看工單何時關閉的指標，最終會獎勵最會禮貌敷衍顧客的機器人。</blockquote>
+            <p>第二段對話顯然耗時更長、步驟更繁瑣。如果零售商沿用傳統呼叫中心的舊指標，按「平均處理時長（AHT）」和「首次關閉率」排名，第一個只會寫漂亮客套話的系統就會大獲全勝——直到月底客訴暴增，大家才發現真正的退款根本沒有入帳。</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>給工單一段觀察期</h2>
+            <p>要讓按結果計費真正成立，計費觸發點必須從「對話結束」後移到「業務系統確認狀態變更」。合約可以明確約定：只有當支付平台回傳退款成功入帳的回執後，這張工單才算進入結算名單，並且額外保留七天的對帳觀察期。</p>
+            <p>在觀察期內，只要同一筆訂單因相同原因再次進線求助，先前計提的解決費用就自動沖回；反之，如果顧客三天後回來詢問的是另一個包裹的物流進度，原本的結算費用依然成立。別小看合約裡的這幾句界定——它們會直接指揮供應商的工程團隊把精力花在打通底層 API 與異常核對上，而不是微調安撫話術。</p>
+            <div class="moat-grid"><div><b>01</b><h3>綁定底層回執</h3><p>將計費條件與支付、物流或 ERP 系統的真實狀態變更掛鉤，而非僅憑對話結束判定。</p></div><div><b>02</b><h3>設定重開沖回窗</h3><p>為每筆結案設定七天或十四天觀察期，同單同因二次進線即自動扣回計費。</p></div><div><b>03</b><h3>區分新舊意圖</h3><p>精準辨識顧客再次聯絡是原問題未解決，還是針對其他訂單的新諮詢，確保結算公平。</p></div><div><b>04</b><h3>對齊人力排班減量</h3><p>定期核對 AI 接管量是否真正轉化為排班表上可調度的人力釋放，而非僅增加碎片空檔。</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>翻開例外清單</h2>
+            <p>到了年度續約評估時，最值得採購與營運主管做的事，不是聽供應商報告「自動化率高達七成」，而是直接隨機抽查十件系統主動轉交給人工處理的例外個案。</p>
+            <blockquote>如果棘手的例外依然全部流向人工，省下再多零碎分鐘，晚班排班表上的人頭一個也少不了。</blockquote>
+            <p>如果這十件裡，所有涉及跨倉退換、過期卡退款或高價值客訴的棘手案件仍然百分之百流向人工，那麼零售商雖然在簡單查詢上省下了無數個三分鐘，晚班與週末的資深客服卻一個也不能少。請客服主管直接指出哪一個班次因此真正被調整或縮減了，再拿出排班表逐一核對——那是檢驗 AI 投資回報最誠實的試金石。</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>我們會問創始人的五個問題</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>你目前的「問題解決」定義是綁定在工單關閉按鈕，還是底層業務系統的真實狀態確認？</li>
+              <li><span>02</span>當顧客在七天內針對同一筆訂單再次求助時，你的計費與績效看板是否會自動沖回原紀錄？</li>
+              <li><span>03</span>隨機抽查十件 AI 主動升級給人工的例外工單，它們究竟卡在權限不足、介面未通，還是判斷失準？</li>
+              <li><span>04</span>AI 導入半年後，客服主管能否在實際排班表上指認出真正被釋放或重新配置的班次？</li>
+              <li><span>05</span>如果你的收費標準改為嚴格的「七日無重開結算」，產品路線圖上哪一項功能會立刻升為第一優先？</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>重新定義什麼算「解決」，才會誕生真正創造價值的 AI 應用。</h2>
+            <p>成果經濟不是一句行銷口號，而是一套嚴格的對帳紀律。唯有敢於把計費與真實業務回執、觀察期沖回和排班表成效綁定的 AI 產品，才能在企業年度續約桌上經得起最挑剔的財務審視。</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>與遠見者同行，共築偉大事業。</span></div>
         </div>
       </div>

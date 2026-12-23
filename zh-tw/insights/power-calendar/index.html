@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← 全部洞見</a>
         <div class="article-label">能源</div>
         <h1>資料中心哪一天能通電？</h1>
-        <div class="article-deck"><p>兩塊地的供電容量和電價相同。一處能分批通電，另一處要等一年才能一次供足。</p><div><span>Ravi Gupta</span><span>2026 年 12 月</span></div></div>
+        <div class="article-deck"><p>兩塊地的供電容量和電價相同。一處能分批通電，另一處要等一年才能一次供足。</p><div><span>Ravi Gupta</span><span>2026 年 12 月 · 8 分鐘</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../../assets/img/insights/notes/power-calendar.webp?v=20261223b" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>文章導覽</span><ol><li><a href="#part2">畫出三張日曆</a></li><li><a href="#part4">算一算第一間機房</a></li><li><a href="#part6">推演一次延期</a></li></ol></aside>
+        <aside class="article-aside"><span>本文內容</span><ol><li><a href="#part2">畫出三張日曆</a></li><li><a href="#part4">算一算第一間機房</a></li><li><a href="#part6">推演一次延期</a></li><li><a href="#questions">給創始人的問題</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>畫出三張日曆</h2><p>設想開發商手上有租約、變壓器訂單和客戶預約。租約三月起算，設備暫定七月交付，客戶八月起可以退出。一個開幕日期，遮住了工程幾乎不能出錯的那一個月。</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>算一算第一間機房</h2><p>提早交付的機房要有客戶能用才有價值。請工程師畫出具備獨立冷卻、備用電源與網路的最小區域，再請租戶畫出足以承載實際工作的範圍。比較兩張圖，才知道提早通電值多少錢。</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>推演一次延期</h2><p>把變壓器交付日往後推九十天，逐項標出應付租金、可能損失的訂金和閒置設備。租約中最有價值的讓步，可能是把起租日連結到供電驗收日。</p></section>
+          <p class="article-intro">在 AI 算力基礎設施爭奪戰裡，土地與資本早已不是最稀缺的資源，真正決定專案生死的是「確定能通電的日期」。開發商常常面對兩個看似旗鼓相當的選址方案：同樣的總供電容量、幾乎一致的度電成本。</p>
+
+          <p>兩者唯一的差別藏在交付節奏裡：一處承諾能分階段逐步通電，另一處則要求等滿一年再一次性供足全部電力。要在這兩個方案之間做定價與取捨，不能只看簡報上的「開幕日期」，必須把背後的工程與合約日曆攤開來逐月核對。</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>畫出三張日曆</h2>
+            <p>設想一位資料中心開發商手上同時握著三份關鍵文件：土地與廠房租約、高壓主變壓器採購訂單，以及基石客戶的算力預約協議。租約從三月開始起算租金，變壓器廠暫定七月交貨，而客戶合約裡寫明若八月未能通電交付，客戶有權無責退出。</p>
+            <blockquote>一個孤立的開幕日期，往往掩蓋了整個專案毫無容錯空間的那個關鍵月份。</blockquote>
+            <p>如果管理層只盯著「八月開幕」這一個日期，就會忽略隱藏在七月與八月之間那段極度脆弱的緩衝期——只要變壓器交貨晚三週、或電網併網驗收多排隊兩週，整個專案就會瞬間墜入沒有容錯空間的懸崖。把租約、長交期設備與客戶退出條款畫在同一張甘特圖上，真正的風險點才會浮現。</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>算一算第一間機房</h2>
+            <p>「分批通電」聽起來總是比「等一年」更具吸引力，但提早交付的第一批電力，只有在客戶真的能跑起有效負載時才產生現金流。實務中常見的陷阱是：第一期雖然通了電，卻缺少足夠的冗餘冷卻或高頻寬光纖骨幹，導致租戶根本無法進駐。</p>
+            <p>在替分階段交付溢價買單之前，請機電工程師先畫出具備獨立製冷、備用發電機與雙路網路接入的「最小可營運區域」；再請目標租戶畫出足以承載真實訓練或推理叢集的最小規模。把這兩張圖疊在一起比較，才能算出提早通電究竟能換回多少真實租金，而不是空轉的電費與維護開支。</p>
+            <div class="moat-grid"><div><b>01</b><h3>鎖定長交期瓶頸</h3><p>高壓變壓器、開關櫃與柴油發電機的真實交期與海運時間，必須以供應商排產確認單為準。</p></div><div><b>02</b><h3>定義最小可商用模組</h3><p>驗證第一期通電容量是否與製冷、消防、備電及網路骨幹同步達標，確保租戶可即時起租。</p></div><div><b>03</b><h3>對齊電網驗收條款</h3><p>區分「廠內施工完工」與「電網公司正式送電驗收」，避免法律定義落差導致提前支付空置租金。</p></div><div><b>04</b><h3>量化提前現金流折現</h3><p>將提前通電帶來的租賃回款，扣除分期施工增加的建造成本與臨時配電費用，算出淨現值。</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>推演一次延期</h2>
+            <p>在最終簽署租約與採購合約前，務必在財務模型裡做一次壓力測試：把主變壓器交付日往後推九十天。然後逐項標出這九十天裡會發生什麼——照常要付的廠房租金、可能面臨沒收或重談的客戶訂金，以及已經買好卻只能堆在倉庫裡折舊的 GPU 伺服器。</p>
+            <blockquote>在電力緊缺的週期裡，租約中最值錢的條款往往不是租金單價，而是把起租日綁定到通電驗收日。</blockquote>
+            <p>這場桌面推演常會帶來意想不到的談判洞察：租約裡最有價值的條款，往往不是每平方英尺便宜幾毛錢的租金折扣，而是把「起租日」與「電網通電驗收合格日」硬性掛鉤。守住這條時間界線，才能在電力供應鏈高度緊繃的週期裡保護資本回報。</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>我們會問創始人的五個問題</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>你是否已將土地租約、長交期電力設備交付與客戶退出條款畫在同一張月度時間表上？</li>
+              <li><span>02</span>若選擇分批通電方案，第一期最小可營運機房是否同時具備獨立冷卻、備電與租戶所需的最小算力規模？</li>
+              <li><span>03</span>一旦主變壓器或電網併網延期九十天，專案將額外承擔多少空置租金與閒置硬體折舊？</li>
+              <li><span>04</span>在你的租約與客戶協議中，起租與計費節點是否明確綁定於電網驗收合格，而非單純的日曆日期？</li>
+              <li><span>05</span>為了換取提前六個月通電，專案願意支付的分期建設溢價上限究竟是多少？</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>算力基礎設施的定價權，屬於能把通電日曆精準兌現的人。</h2>
+            <p>AI 時代的基礎設施競爭，本質上是一場精密的時間管理工程。能看透長交期設備瓶頸、驗證最小可商用機房、並用合約條款鎖住延期風險的開發商與營運方，才能把電力確定性轉化為穩健的長期收益。</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>與遠見者同行，共築偉大事業。</span></div>
         </div>
       </div>

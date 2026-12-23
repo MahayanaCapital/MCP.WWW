@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← All insights</a>
         <div class="article-label">Energy</div>
         <h1>Which Work Can Wait for the Wind?</h1>
-        <div class="article-deck"><p>A computing cluster can move work into cheaper hours. Its customers may have other plans.</p><div><span>Ravi Gupta</span><span>December 2026</span></div></div>
+        <div class="article-deck"><p>A computing cluster can move work into cheaper hours. Its customers may have other plans.</p><div><span>Ravi Gupta</span><span>December 2026 · 8 min read</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../assets/img/insights/notes/flexible-load.webp?v=20261223b" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Work backwards</a></li><li><a href="#part4">Price the restart</a></li><li><a href="#part6">Run a shadow schedule</a></li></ol></aside>
+        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Work backwards</a></li><li><a href="#part4">Price the restart</a></li><li><a href="#part6">Run a shadow schedule</a></li><li><a href="#questions">Questions for founders</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>Work backwards</h2><p>A studio needs a rendered sequence by nine in the morning. The job takes four hours. Reserving an hour for review and another for corrections puts the latest comfortable start at three. Only the hours before then are genuinely flexible.</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>Price the restart</h2><p>Take a job that saves progress every half hour. An interruption just before a save can erase nearly thirty minutes of work. Add the time required to load the saved state and the electricity used to repeat the lost work.</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>Run a shadow schedule</h2><p>For a week, have the scheduler propose changes without moving any jobs. Compare the proposed savings with actual completion times. Show the customer which deliveries would have been late before agreeing on a discount for flexibility.</p></section>
+          <p class="article-intro">As renewable penetration rises and peak-to-off-peak power spreads widen, flexible compute—shifting workloads to follow cheap wind and solar—has become one of the most compelling narratives in energy and infrastructure. On paper, moving heavy jobs into overnight troughs stabilizes the grid while slashing utility bills.</p>
+
+          <p>Inside a live data center, however, power-price curves rarely line up cleanly with customer deadlines. Figuring out which workloads can genuinely wait for the wind starts by working backwards from the delivery promise, hour by hour.</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>Work backwards</h2>
+            <p>Take a design or VFX studio that needs a rendered sequence on its desk by nine in the morning. The render takes four hours of compute, and the producer reserves one hour for review plus another for last-minute fixes. Working backwards sets the latest safe start at three in the morning.</p>
+            <blockquote>A fourteen-hour turnaround looks spacious until you subtract runtime and review buffers—leaving only a narrow window that can actually wait.</blockquote>
+            <p>Even if the studio uploads assets at seven in the evening—creating what looks like a fourteen-hour window—only the hours before three are truly flexible. Once that red line passes, the cluster has to run full throttle regardless of what wholesale electricity costs.</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>Price the restart</h2>
+            <p>Flexibility is not just about delaying a start; it also involves pausing work mid-flight when grid prices spike. Suppose a simulation or fine-tuning job writes a checkpoint every thirty minutes. A curtailment signal arriving two minutes before a save wipes out nearly half an hour of finished compute.</p>
+            <p>Add the minutes required to reload saved state into GPU memory once power returns, plus the electricity burned repeating the lost segment. If checkpoints are infrequent or state reload is heavy, aggressive grid curtailment can easily cost more in wasted compute than it saves on the utility invoice.</p>
+            <div class="moat-grid"><div><b>01</b><h3>Compute Latest Safe Start</h3><p>Subtract runtime and human QA buffers from every SLA to establish hard non-negotiable launch deadlines.</p></div><div><b>02</b><h3>Quantify Preemption Tax</h3><p>Account for lost work between checkpoints, state-reload overhead, and duplicate energy burned on restart.</p></div><div><b>03</b><h3>Tier Jobs by Interruptibility</h3><p>Separate checkpoint-friendly batch training and rendering from fragile pipelines before enrolling capacity.</p></div><div><b>04</b><h3>Validate Net Discount Spread</h3><p>Ensure demand-response rebates or off-peak savings comfortably exceed restart overhead and SLA risk.</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>Run a shadow schedule</h2>
+            <p>Before pitching flexible-compute discounts to customers or signing grid curtailment contracts, run a one-week shadow schedule. Let the optimizer log every delay or pause it would have triggered in response to live power prices while leaving real production jobs untouched.</p>
+            <blockquote>Before agreeing on a flexibility discount, run a one-week shadow schedule so the customer sees which jobs would have arrived late.</blockquote>
+            <p>At week&#x27;s end, lay the projected power savings beside actual completion timestamps. Showing a customer exactly which deliveries would have missed their deadline turns an abstract discount into an informed operational agreement.</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>Five questions we ask founders</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>After subtracting execution time and review buffers, what share of your compute queue actually has more than four hours of true slack?</li>
+              <li><span>02</span>What is the fully loaded compute and energy cost of preempting and restarting your target batch workloads?</li>
+              <li><span>03</span>Have you validated projected power savings against actual delivery lateness using a live shadow schedule?</li>
+              <li><span>04</span>Do your flexible-tier contracts clearly define hard start red lines and liability caps when grid events run long?</li>
+              <li><span>05</span>Would investing in faster, lighter checkpointing unlock more usable flexibility than negotiating higher utility rebates?</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>Real compute flexibility aligns power markets with customer deadlines.</h2>
+            <p>Turning data centers into responsive grid assets is a generational infrastructure opportunity. Only operators who respect hard start cutoffs, price restart friction honestly, and prove trade-offs through shadow schedules will convert energy flexibility into durable margin.</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>Backing bold founders. Building to endure.</span></div>
         </div>
       </div>

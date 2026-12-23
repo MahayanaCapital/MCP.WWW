@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← All insights</a>
         <div class="article-label">AI</div>
         <h1>The Robot’s Second Shift</h1>
-        <div class="article-deck"><p>An engineer leaves the warehouse at six. The most revealing part of the pilot starts ten minutes later.</p><div><span>Dannie Herzberg</span><span>December 2026</span></div></div>
+        <div class="article-deck"><p>An engineer leaves the warehouse at six. The most revealing part of the pilot starts ten minutes later.</p><div><span>Dannie Herzberg</span><span>December 2026 · 8 min read</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../assets/img/insights/notes/robot-handover.webp?v=20261223b" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Save the odd carton</a></li><li><a href="#part4">Measure the queue</a></li><li><a href="#part6">Make the handover visible</a></li></ol></aside>
+        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Save the odd carton</a></li><li><a href="#part4">Measure the queue</a></li><li><a href="#part6">Make the handover visible</a></li><li><a href="#questions">Questions for founders</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>Save the odd carton</h2><p>Imagine a torn label that causes a picking robot to stop. During a demonstration, an engineer smooths the label and restarts the job. On the evening shift a supervisor has to decide what happens to every carton waiting behind it.</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>Measure the queue</h2><p>Log the time until normal throughput returns. A two-minute interruption can leave twenty minutes of sorting if operators move cartons to another lane and later have to reconcile the orders. That work belongs in the cost of the incident.</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>Make the handover visible</h2><p>Read the shift log before buying another unit. If the same exception appears every night, a better label printer may unlock more capacity than another robot. The log gives the buyer a cheap experiment to run first.</p></section>
+          <p class="article-intro">Almost every warehouse robotics pilot looks flawless during the afternoon executive tour: arms pick cleanly, autonomous carts glide past aisles, and throughput charts climb smoothly. Yet the three-o&#x27;clock demo rarely reveals whether a system is ready to scale.</p>
+
+          <p>The real test begins at ten past six—ten minutes after the vendor&#x27;s field engineer packs up for the evening and the warehouse hands operations over to the night shift.</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>Save the odd carton</h2>
+            <p>Imagine a torn shipping label that causes a vision-guided picking robot to halt safely. During a daytime demo, the vendor engineer smooths the sticker, clicks reset on a laptop, and the cell resumes in seconds—barely a blip.</p>
+            <blockquote>Whether a robotics pilot scales across a network depends less on daytime pick speed than on how gracefully the night shift recovers from exceptions.</blockquote>
+            <p>On the evening shift with no vendor engineer on site, that same torn label triggers a very different chain reaction. The supervisor is not just dealing with one carton; she has to decide within minutes what happens to the fifty cartons backing up behind it, whether to divert them to a manual lane, and who will reconcile those moved orders in the WMS.</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>Measure the queue</h2>
+            <p>Automation dashboards love reporting hardware uptime—logging only the two minutes between halt and restart to boast 99.2% availability. That metric ignores the expensive tail of operational recovery.</p>
+            <p>Log the clock until normal line throughput fully returns. If operators pull backed-up cartons onto an adjacent manual lane to prevent upstream jams and later spend twenty minutes reconciling order IDs by hand, a two-minute robot pause actually created twenty minutes of exception labor. That recovery work belongs squarely inside the ROI ledger.</p>
+            <div class="moat-grid"><div><b>01</b><h3>Unassisted Night Trials</h3><p>Require multi-week evening shifts without vendor engineers on site before declaring any pilot production-ready.</p></div><div><b>02</b><h3>Time Full Line Recovery</h3><p>Measure minutes until queue backlogs clear and standard throughput resumes—not just robot reboot time.</p></div><div><b>03</b><h3>Build Safe Fallback SOPs</h3><p>Equip shift leads with clear, foolproof diversion workflows that preserve inventory accuracy during pauses.</p></div><div><b>04</b><h3>Separate Upstream Defects</h3><p>Tag root causes cleanly between robot hardware/software faults and upstream packaging or label flaws.</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>Make the handover visible</h2>
+            <p>Before signing a purchase order for additional robots, read the last thirty days of shift handover logs. Ranking manual interventions by frequency almost always uncovers a cheaper lever than buying more steel.</p>
+            <blockquote>Read the night-shift log before buying another unit—a better label printer often unlocks more capacity than another robot.</blockquote>
+            <p>If the same smudged supplier barcode or loose tape flap triggers half of all evening stops, upgrading a $3,000 thermal label printer or tightening inbound packaging standards can unlock more net throughput than adding another six-figure robotic cell. The shift log is the cheapest experiment in the building.</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>Five questions we ask founders</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>Has your robotics pilot run for two consecutive weeks on the evening shift with zero vendor engineers on site?</li>
+              <li><span>02</span>Do you track total time to clear queue backlogs and reconcile diverted orders, or only hardware reboot seconds?</li>
+              <li><span>03</span>Across the past thirty days of shift logs, are top stoppages driven by the robot itself or by upstream labels and cartons?</li>
+              <li><span>04</span>Can an evening supervisor isolate an exception and preserve WMS accuracy in under three minutes using standard SOPs?</li>
+              <li><span>05</span>To lift shift output by another twenty percent, is the higher-ROI move buying another cell or fixing recurring upstream exceptions?</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>Robots earn scale on the second shift, not the afternoon demo.</h2>
+            <p>In physical AI, lasting adoption is won inside the unglamorous realities of shift handovers, queue recovery, and upstream packaging hygiene. Teams that design for the night-shift supervisor turn pilots into multi-site rollouts.</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>Backing bold founders. Building to endure.</span></div>
         </div>
       </div>

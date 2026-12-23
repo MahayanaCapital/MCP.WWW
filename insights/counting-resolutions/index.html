@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← All insights</a>
         <div class="article-label">AI</div>
         <h1>When Can an AI Agent Bill for a Fix?</h1>
-        <div class="article-deck"><p>A customer asks for a refund. The bot closes the ticket in seconds. Three days later the customer calls. Which event belongs on the invoice?</p><div><span>Ravi Gupta</span><span>December 2026</span></div></div>
+        <div class="article-deck"><p>A customer asks for a refund. The bot closes the ticket in seconds. Three days later the customer calls. Which event belongs on the invoice?</p><div><span>Ravi Gupta</span><span>December 2026 · 8 min read</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../assets/img/insights/notes/counting-resolutions.webp?v=20261223b" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Follow the money</a></li><li><a href="#part4">Give the case a clock</a></li><li><a href="#part6">Read the exceptions</a></li></ol></aside>
+        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Follow the money</a></li><li><a href="#part4">Give the case a clock</a></li><li><a href="#part6">Read the exceptions</a></li><li><a href="#questions">Questions for founders</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>Follow the money</h2><p>Consider a retailer testing two agents. One writes a convincing confirmation. The other checks the payment processor, finds an expired card and asks for a new destination. The second conversation takes longer. A dashboard sorted by handling time would reward the first.</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>Give the case a clock</h2><p>A contract could count a resolution when the processor confirms settlement. Keep the case open for reconciliation for seven days. A second contact about the same order and reason reverses the charge. A question about a different parcel does not. Those few sentences determine what the product team will build next.</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>Read the exceptions</h2><p>At renewal, sample ten cases the vendor chose to escalate. If every difficult refund still goes to a human, the retailer may have saved minutes while keeping the entire evening shift. Ask which shift the manager could actually change, and check that answer against the rota.</p></section>
+          <p class="article-intro">Outcome-based pricing has quickly become the flagship commercial model for enterprise AI: pay only when the agent resolves a ticket. Yet when a customer requests a refund, the bot closes the case in seconds, and the customer calls back three days later asking where the money went, a sharp question emerges—which event belongs on the invoice?</p>
+
+          <p>In an outcome economy, whoever defines what counts as a resolution shapes the vendor&#x27;s product roadmap—and decides whether the buyer is paying for real operational relief or flattering dashboard optics.</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>Follow the money</h2>
+            <p>Consider a retailer trialing two support agents. Facing a refund request, the first drafts a polite, reassuring confirmation in fifteen seconds and marks the ticket solved. The second queries the payment processor, discovers the original credit card has expired, and guides the customer through selecting a valid payout method.</p>
+            <blockquote>Metrics that stop at ticket closure end up rewarding the agent that brushes customers off most politely.</blockquote>
+            <p>The second interaction takes longer and involves more turns. Any legacy contact-center scorecard ranked by average handle time or first-contact closure would crown the first agent the winner—right up until chargebacks and repeat calls spike at month-end because the money never actually moved.</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>Give the case a clock</h2>
+            <p>Credible outcome billing shifts the trigger from conversation end to verified system-of-record completion. A clean contract counts a resolution only when the payment processor confirms settlement, then keeps the case open for a seven-day reconciliation window.</p>
+            <p>A second contact within that window about the same order and root cause automatically reverses the charge; a fresh inquiry about a different parcel leaves the original fee intact. Those few contractual sentences do more than settle invoices—they force the vendor&#x27;s engineering team to invest in deep API verification instead of polishing apologetic scripts.</p>
+            <div class="moat-grid"><div><b>01</b><h3>Verify System State</h3><p>Anchor billing triggers to confirmed payment, shipment, or ERP state changes rather than chat closure.</p></div><div><b>02</b><h3>Enforce Reopen Clawbacks</h3><p>Apply a 7-to-14-day reconciliation window that automatically reverses charges on repeat contacts for the same issue.</p></div><div><b>03</b><h3>Separate Distinct Intents</h3><p>Distinguish unresolved follow-ups from genuine new inquiries on other orders so reconciliation stays fair.</p></div><div><b>04</b><h3>Audit Against the Rota</h3><p>Check whether automated volume translates into real shift reallocations rather than scattered idle minutes.</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>Read the exceptions</h2>
+            <p>At renewal, skip the slide boasting seventy-percent deflection and sample ten tickets the agent chose to escalate to humans.</p>
+            <blockquote>If every hard exception still routes to a human, saving scattered minutes will not remove a single seat from the evening shift.</blockquote>
+            <p>If every expired-card refund, split-shipment claim, and high-value dispute still lands on a live specialist, the retailer may have shaved minutes off trivial lookups while keeping the entire evening and weekend shift intact. Ask the operations manager which exact shift changed—and verify that claim directly against the staffing rota.</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>Five questions we ask founders</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>Is your definition of a resolved case tied to ticket closure, or to confirmed state changes in downstream systems?</li>
+              <li><span>02</span>Does your billing ledger automatically reverse a charge when a customer reopens the same order issue within seven days?</li>
+              <li><span>03</span>Across ten randomly sampled escalations, are handoffs caused by missing API permissions, workflow gaps, or model errors?</li>
+              <li><span>04</span>Six months after deployment, which concrete staffing shifts on the rota have actually been reallocated or reduced?</li>
+              <li><span>05</span>If revenue depended strictly on seven-day verified outcomes, what would immediately jump to the top of your product roadmap?</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>Strict resolution accounting separates durable AI products from demos.</h2>
+            <p>Outcome-based pricing is not a marketing slogan—it is a reconciliation discipline. Vendors willing to tie invoices to verified backend events, clawback windows, and real staffing impact are the ones who survive tough enterprise renewals.</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>Backing bold founders. Building to endure.</span></div>
         </div>
       </div>

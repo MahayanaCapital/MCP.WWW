@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← 全部洞見</a>
         <div class="article-label">人工智能</div>
         <h1>機器人的第二個班次</h1>
-        <div class="article-deck"><p>工程師六點離開倉庫。十分鐘後，試點計畫最值得觀察的部分才開始。</p><div><span>Dannie Herzberg</span><span>2026 年 12 月</span></div></div>
+        <div class="article-deck"><p>工程師六點離開倉庫。十分鐘後，試點計畫最值得觀察的部分才開始。</p><div><span>Dannie Herzberg</span><span>2026 年 12 月 · 8 分鐘</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../../assets/img/insights/notes/robot-handover.webp?v=20261223b" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>文章導覽</span><ol><li><a href="#part2">留下那只異常紙箱</a></li><li><a href="#part4">量一量排隊的代價</a></li><li><a href="#part6">看交班紀錄</a></li></ol></aside>
+        <aside class="article-aside"><span>本文內容</span><ol><li><a href="#part2">留下那只異常紙箱</a></li><li><a href="#part4">量一量排隊的代價</a></li><li><a href="#part6">看交班紀錄</a></li><li><a href="#questions">給創始人的問題</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>留下那只異常紙箱</h2><p>試想一張破損標籤讓揀貨機器人停下來。展示時，工程師撫平標籤就能重新啟動。到了晚班，主管還得決定後面排隊的每一箱貨該往哪裡走。</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>量一量排隊的代價</h2><p>記錄產線恢復正常處理速度所需的時間。若人員先把紙箱搬到另一條線，事後再逐一核對訂單，兩分鐘的中斷可能帶來二十分鐘的整理工作。這段工時也該計入事故成本。</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>看交班紀錄</h2><p>添購設備前先翻交班紀錄。若每晚都出現相同的例外狀況，換一台標籤機也許比增加一台機器人更能釋放產能。交班簿提供了一個成本很低的驗證機會。</p></section>
+          <p class="article-intro">幾乎所有的倉儲與工業機器人試點計畫，在白天的媒體與高階主管參觀時段都表現得無懈可擊：機械臂流暢抓取、移動機器人精準避障、吞吐曲線平穩攀升。但真正的考驗並不在下午三點的剪綵現場。</p>
+
+          <p>當廠商的現場應用工程師在傍晚六點收拾背包離開倉庫、白班與晚班完成交接後的十分鐘，試點計畫最值得投資人與採購方仔細觀察的部分，才真正拉開序幕。</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>留下那只異常紙箱</h2>
+            <p>試想一個再平常不過的現場小狀況：一只外箱條碼被壓皺或撕裂的紙箱滑上輸送帶，導致視覺揀貨機器人無法辨識而安全停機。在白天的展示環節裡，站在一旁的廠商工程師只需兩秒鐘走過去撫平標籤、在筆電上點一下復位，機器人立刻恢復運轉，大家只覺得是個無傷大雅的小插曲。</p>
+            <blockquote>決定機器人能否從試點走向全場部署的，不是它在理想環境下的抓取速度，而是晚班主管處理異常的能力。</blockquote>
+            <p>到了沒有原廠工程師坐鎮的晚班，情況卻完全不同。晚班主管面對的不只是眼前這一只紙箱，而是短短幾分鐘內在輸送帶後方越積越長的待處理佇列。他必須立刻拍板：要不要先關掉自動線？後面排隊的五十箱貨該分流去哪裡？誰來核對被人工搬走的訂單狀態？</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>量一量排隊的代價</h2>
+            <p>許多自動化團隊在計算設備稼動率（Uptime）時，只記錄機器人從停機到重新啟動的那兩分鐘，報表上因此寫著漂亮的 99.2% 可用率。但這種算法漏掉了現場最昂貴的「恢復尾韻」。</p>
+            <p>正確的計時方式，應該從異常停機那一秒開始，一直算到整條產線完全消化掉積壓佇列、恢復正常節拍為止。如果為了不讓上游卡死，作業員臨時把積壓的紙箱搬到隔壁人工線，事後又花了二十分鐘逐筆掃碼核對訂單以免錯發，那麼一次兩分鐘的機器人停機，實際上製造了二十分鐘的人工善後成本——這段工時必須如實記在自動化 ROI 的帳本上。</p>
+            <div class="moat-grid"><div><b>01</b><h3>無原廠駐場壓測</h3><p>試點驗收必須包含連續多日的無廠商工程師駐場晚班運行，檢驗真實獨立營運能力。</p></div><div><b>02</b><h3>量測全鏈路恢復時間</h3><p>統計從停機警報到積壓佇列清空、產線重回標準節拍的總耗時，而非僅看硬體重啟秒數。</p></div><div><b>03</b><h3>設計一鍵安全降級</h3><p>為晚班人員提供清晰、防呆的異常隔離與人工分流 SOP，避免現場為了救火破壞系統帳實一致。</p></div><div><b>04</b><h3>區分上游環境缺陷</h3><p>將停機歸因細分到機器人本體故障與上游包裝、標籤品質問題，對症下藥而非盲目調參。</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>看交班紀錄</h2>
+            <p>在批准第二批機器人採購預算之前，營運主管最該翻開的文件不是廠商的簡報，而是倉庫過去三十天的晚班交班簿。把每一次人工介入的原因按頻率排序，往往會浮現出令人意外的真相。</p>
+            <blockquote>在簽下第二台機器人的訂單前先翻翻晚班交班簿——有時候換一台標籤機比多買一台機器人更能釋放產能。</blockquote>
+            <p>如果紀錄顯示，每晚造成停機的頭號元兇都是同一批供應商的模糊條碼或鬆脫封箱膠帶，那麼花幾千美元換一台更高解析度的熱感標籤機、或收緊進貨包裝驗收標準，所釋放的產能可能遠勝過再買一台數十萬美元的新機器人。交班簿永遠是成本最低、回報最高的營運實驗室。</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>我們會問創始人的五個問題</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>你的機器人試點是否已經通過連續兩週、完全沒有廠商工程師在場的晚班與高峰期考驗？</li>
+              <li><span>02</span>你統計的是設備重啟耗時，還是包含分流與事後對帳在內的「產線恢復正常節拍總時間」？</li>
+              <li><span>03</span>過去三十天的交班紀錄中，排名前三的異常停機原因是機器人本體，還是上游條碼、紙箱與環境變數？</li>
+              <li><span>04</span>當晚班遇到異常時，現場人員能否在三分鐘內按照標準 SOP 隔離異常並維持系統帳實同步？</li>
+              <li><span>05</span>如果要把單班產出再提升兩成，最大的投資回報是在增購設備，還是消除上游重複發生的邊緣例外？</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>能平穩熬過第二個班次的機器人，才算真正進入了工業現場。</h2>
+            <p>實體 AI 的商業護城河從來不只在演算法與機械結構，更在能否無縫融入真實倉庫的排班、交接與異常處理流程。把晚班的每一只異常紙箱都管順的團隊，才能把試點變成大規模複購。</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>與遠見者同行，共築偉大事業。</span></div>
         </div>
       </div>

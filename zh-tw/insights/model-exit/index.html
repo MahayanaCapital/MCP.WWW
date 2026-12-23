@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← 全部洞見</a>
         <div class="article-label">人工智能</div>
         <h1>星期五前能換掉模型嗎？</h1>
-        <div class="article-deck"><p>簡報上列出第二家供應商讓人安心。試著交給它一批實際工作，才知道切換要花多少力氣。</p><div><span>江佩麗</span><span>2026 年 12 月</span></div></div>
+        <div class="article-deck"><p>簡報上列出第二家供應商讓人安心。試著交給它一批實際工作，才知道切換要花多少力氣。</p><div><span>江佩麗</span><span>2026 年 12 月 · 8 分鐘</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../../assets/img/insights/notes/model-exit.webp?v=20261223b" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>文章導覽</span><ol><li><a href="#part2">挑一個棘手任務</a></li><li><a href="#part4">重播後續處理</a></li><li><a href="#part6">預留切換成本</a></li></ol></aside>
+        <aside class="article-aside"><span>本文內容</span><ol><li><a href="#part2">挑一個棘手任務</a></li><li><a href="#part4">重播後續處理</a></li><li><a href="#part6">預留切換成本</a></li><li><a href="#questions">給創始人的問題</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>挑一個棘手任務</h2><p>假設發票辨識工具遇到缺漏的稅號會留白，替代模型卻填上「未知」。人看得懂兩種答案，後續系統卻只會把留白的發票送去覆核。</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>重播後續處理</h2><p>複製上週的工作佇列，關閉實際付款功能再跑一次。比較哪些款項會放行、哪些案件會轉交人工，以及覆核需要幾分鐘。每一處差異都揭露一項值得記錄的依賴關係。</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>預留切換成本</h2><p>記下恢復原有分流方式所需的工程工時。下次產品更新後再做一次。若工時翻倍，團隊就有了衡量新功能長期成本的具體依據。</p></section>
+          <p class="article-intro">幾乎每一家採用大型語言模型的企業，在架構簡報上都會放著一張令人安心的「多模型備援圖」：主模型接 A 供應商，旁邊畫著一條虛線連向 B 供應商或開源模型，藉此向董事會與大客戶保證「我們沒有供應商鎖定風險」。</p>
+
+          <p>然而，架構圖上的虛線從來不代表真實的切換能力。如果今天下午主供應商突然漲價、限流或調整安全策略，你的工程團隊真的有把握在星期五下班前，把核心業務平穩切到第二個模型上嗎？</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>挑一個棘手任務</h2>
+            <p>想知道多模型架構是真防禦還是心理安慰，不要拿簡單的問答或摘要去試，直接挑一個牽涉下游自動化系統的棘手任務交給替代模型。舉例來說，假設你有一套財務發票辨識流程：現行主模型在遇到掃描不清、缺漏稅號的發票時，會嚴格回傳空字串（Blank）。</p>
+            <blockquote>模型切換最致命的陷阱，往往不是新模型不夠聰明，而是它用另一種「人類看得懂、下游程式卻認錯」的方式回答。</blockquote>
+            <p>當你把同一批發票交給替代模型，它非常「貼心」地在缺漏欄位填上了「未知」或「N/A」。對人類審核員來說，留白和寫「未知」意思完全一樣，甚至後者還更親切；但對下游已經寫死邏輯的財務規則引擎而言，只有空字串才會觸發人工覆核流程，填上「未知」的發票卻可能被誤判為欄位已填妥，直接放行進入付款佇列。</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>重播後續處理</h2>
+            <p>因此，單純比對兩個模型的文字輸出相似度遠遠不夠，你必須把整個下游處理鏈路一起重播。複製上週真實生產環境的一整批工作佇列，關閉實際對外付款、發信或寫入主庫的權限，讓替代模型在沙盒裡把全流程完整跑完一遍。</p>
+            <p>接著拿兩份模擬結果逐項比對：哪些原本該攔截的款項被放行了？哪些原本自動通過的案件莫名其妙被轉交人工？人工覆核團隊平均每單多花了幾分鐘？每一處行為差異，都精準揭露了一條原本藏在提示詞、後處理正規表達式或隱性格式約定裡的深層依賴。</p>
+            <div class="moat-grid"><div><b>01</b><h3>以結構化契約解耦</h3><p>用嚴格的 JSON Schema 與枚舉值定義模型輸出邊界，禁止下游邏輯依賴特定模型的自然語言習慣。</p></div><div><b>02</b><h3>建立黃金影子佇列</h3><p>保留涵蓋邊界案例與缺失欄位的真實歷史樣本集，任何候選模型上線前必須通過全鏈路重播。</p></div><div><b>03</b><h3>監控下游分流漂移</h3><p>不只看準確率總分，更要追蹤自動放行率、人工覆核率與異常觸發率的細微偏移。</p></div><div><b>04</b><h3>定期實戰演練切換</h3><p>每季在非高峰時段將 5% 流量實戰切至備援模型，確保切換腳本與金鑰權限沒有隨版本失效。</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>預留切換成本</h2>
+            <p>完成一次全鏈路重播後，把工程團隊為了讓替代模型恢復原有分流精準度所花費的工時——包括調整提示詞、改寫解析器與補齊回歸測試——老老實實記錄下來。這組數字就是你當下的「真實退出成本」。</p>
+            <blockquote>沒做過實戰重播的備援方案，在真正需要切換的那個星期五通常無法啟動。</blockquote>
+            <p>下次大型產品版本更新後，再重做一次同樣的測試。如果你發現恢復原有分流所需的工程工時從三天翻倍到兩週，這就是一個極其寶貴的治理訊號：團隊正在不知不覺中把越來越多新功能耦合到單一供應商的特有怪癖上。有了這筆切換預算帳，管理層才能清醒決定哪些深層綁定值得換取產品領先，哪些只是無意間累積的技術債。</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>我們會問創始人的五個問題</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>如果主模型供應商今天突然限流或調價，你的團隊需要幾小時才能把核心流量安全切到第二供應商？</li>
+              <li><span>02</span>你的評測流程是只比對模型輸出文字，還是把下游分流、攔截與人工覆核的真實結果一起重播？</li>
+              <li><span>03</span>當前的提示詞與解析邏輯中，有多少依賴於單一模型的特定空值格式、語氣或工具呼叫習慣？</li>
+              <li><span>04</span>過去兩個產品大版本迭代後，切換至備援模型所需的工程改造工時是縮短了還是翻倍了？</li>
+              <li><span>05</span>你的架構中，哪些環節應該保持嚴格的模型可移植性，哪些環節值得為了極致體驗主動深度綁定？</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>真正的多模型自由，寫在回歸測試裡，而不是簡報架構圖上。</h2>
+            <p>基礎模型格局仍在高速演變，保留真實的退出與切換能力，是 AI 應用公司守住議價權與系統韌性的關鍵。定期用真實佇列檢驗備援路徑，團隊才不會在最需要選擇權的那一天發現無路可退。</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>與遠見者同行，共築偉大事業。</span></div>
         </div>
       </div>

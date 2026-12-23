@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← All insights</a>
         <div class="article-label">Markets</div>
         <h1>How Far Can You Trace a Shipment?</h1>
-        <div class="article-deck"><p>Run a mock recall from an ordinary shipping record. Can the warehouse find every affected case and narrow the scope?</p><div><span>Dannie Herzberg</span><span>December 2026 · 2026-12-23</span></div></div>
+        <div class="article-deck"><p>Run a mock recall from an ordinary shipping record. Can the warehouse find every affected case and narrow the scope?</p><div><span>Dannie Herzberg</span><span>December 2026 · 2026-12-23 · 8 min read</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../assets/img/insights/notes/warehouse-traceability-drill.webp" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Reconcile the quantities</a></li><li><a href="#part4">Include repacking</a></li><li><a href="#part6">Measure time and coverage</a></li></ol></aside>
+        <aside class="article-aside"><span>In this essay</span><ol><li><a href="#part2">Reconcile the quantities</a></li><li><a href="#part4">Include repacking</a></li><li><a href="#part6">Measure time and coverage</a></li><li><a href="#questions">Questions for founders</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>Reconcile the quantities</h2><p>Suppose a warehouse received 100 cases in one lot. It can account for 60 shipped and 30 still in stock. Another ten were opened. Until staff can account for those ten, the shipment list and inventory balance cannot establish the scope. Ask the floor team to show where every case went.</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>Include repacking</h2><p>Trace one shipment back to its inbound lot, then trace that lot forward to every other shipment. Pick a case that was relabeled or split. If the new label lost the original lot code, the team may have to hold shipments of the entire item until it can identify the affected cases.</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>Measure time and coverage</h2><p>Record how long it takes to establish the scope and how many cases remain unreconciled. Repeat with a different shift lead and a lot that was split. That tells you whether the process survives a handover and where the next improvement belongs: scanning, labels or shift records.</p></section>
+          <p class="article-intro">Across food, medical consumables, and precision industrial supply chains, nearly every operator claims end-to-end lot traceability. Yet having lot numbers stored inside an ERP database does not guarantee that a warehouse can isolate every affected carton within the first two hours of an incident.</p>
+
+          <p>The real test of traceability is never a rehearsed audit binder. It is pulling an ordinary shipping record on a Tuesday afternoon and running a mock recall—measuring whether the floor team can account for every single case and credibly narrow the blast radius.</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>Reconcile the quantities</h2>
+            <p>Suppose a warehouse received 100 cases in one inbound lot. The system shows 60 cases shipped and 30 still on the rack, while another ten were opened for split-case picking, quality sampling, or replacement orders. Until staff can account for every unit inside those ten opened cases, a neat inventory balance cannot establish the recall scope.</p>
+            <blockquote>Accounting for ninety percent of a lot often forces you to pull one hundred percent off the shelf.</blockquote>
+            <p>During a drill, do not let an operations manager settle for exporting a clean spreadsheet from the office. Ask the floor team to reconcile all 100 cases physically: which customers received the 60 shipped cases, which bin holds the remaining 30, and where every single unit from the ten opened cases ended up. Even one unaccounted case gives regulators and enterprise buyers reason to suspect wider contamination.</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>Include repacking</h2>
+            <p>Traceability rarely breaks on clean pallet-in, pallet-out moves. It breaks on the exceptions happening every hour on the floor: customer-specific relabeling, split-case kitting, inter-warehouse transfers, and inspected returns. Trace one shipment back to its inbound lot, then trace that lot forward to every other shipment—and deliberately pick a case that was relabeled or split.</p>
+            <p>If the new carton label carries only an internal SKU or buyer part number while dropping the original supplier lot code and production date, the team cannot prove other cartons were unaffected. The financial consequence is immediate: halting shipments across the entire product line while staff manually open boxes to verify lot stamps.</p>
+            <div class="moat-grid"><div><b>01</b><h3>Split-Case Binding</h3><p>Every opened carton, sample pull, or partial pick must scan against its parent lot in real time rather than being reconciled at month-end.</p></div><div><b>02</b><h3>Label Inheritance</h3><p>Newly printed labels for repacked or kitted goods must programmatically inherit upstream lot codes and expiration dates.</p></div><div><b>03</b><h3>Bi-Directional Speed</h3><p>Teams must trace backward from any customer invoice to inbound raw lots and forward to every affected consignee in minutes.</p></div><div><b>04</b><h3>Quarantined Returns</h3><p>Returned units must sit in isolated quarantine bins until inspected so older lots never silently re-enter active pick faces.</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>Measure time and coverage</h2>
+            <p>A useful mock recall does not need a forty-page compliance memo. Score it on two hard numbers: how many minutes it took to lock down the affected scope, and how many cases remained unreconciled when the timer stopped.</p>
+            <blockquote>The goal of a mock recall is not to prove nothing is wrong—it is to find the ten missing cases before a real recall does.</blockquote>
+            <p>Then run the exact same drill two weeks later with a different shift lead and a lot that passed through repacking and returns. Only when the process holds up without the most veteran supervisor on the floor has traceability become an institutional capability rather than tribal memory.</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>Five questions we ask founders</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>If we pull a random shipping record from last week, how many minutes does it take the floor team to reconcile 100% of that lot?</li>
+              <li><span>02</span>Do relabeling, split-case picking, and customer returns enforce parent lot inheritance inside your WMS?</li>
+              <li><span>03</span>Can an evening or backup shift lead execute a full bi-directional trace without calling the warehouse manager?</li>
+              <li><span>04</span>How many customer holds or precautionary quarantines in the past year widened because lot boundaries were unclear?</li>
+              <li><span>05</span>To drive unreconciled units to zero, is the binding constraint scanning hardware, label design, or shift handover discipline?</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>Narrowing the blast radius is the immune system of a supply chain.</h2>
+            <p>High-performing fulfillment operations are not defined solely by dispatch speed; they are defined by how surgically they contain errors without halting the business. Companies that master the messy edges of repacking and shift handovers earn the durable trust of enterprise buyers.</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>Backing bold founders. Building to endure.</span></div>
         </div>
       </div>

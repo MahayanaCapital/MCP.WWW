@@ -19,15 +19,57 @@
         <a class="article-back" href="../">← 全部洞見</a>
         <div class="article-label">能源</div>
         <h1>哪些工作可以等風來？</h1>
-        <div class="article-deck"><p>運算中心可以把工作移到電價較低的時段。客戶的交付期限卻未必允許。</p><div><span>Ravi Gupta</span><span>2026 年 12 月</span></div></div>
+        <div class="article-deck"><p>運算中心可以把工作移到電價較低的時段。客戶的交付期限卻未必允許。</p><div><span>Ravi Gupta</span><span>2026 年 12 月 · 8 分鐘</span></div></div>
       </header>
       <figure class="article-lead-image"><img src="../../../assets/img/insights/notes/flexible-load.webp?v=20261223b" alt=""></figure>
       <div class="article-layout container-fluid">
-        <aside class="article-aside"><span>文章導覽</span><ol><li><a href="#part2">從交付時間倒推</a></li><li><a href="#part4">算入重啟的成本</a></li><li><a href="#part6">試排一張平行時刻表</a></li></ol></aside>
+        <aside class="article-aside"><span>本文內容</span><ol><li><a href="#part2">從交付時間倒推</a></li><li><a href="#part4">算入重啟的成本</a></li><li><a href="#part6">試排一張平行時刻表</a></li><li><a href="#questions">給創始人的問題</a></li></ol></aside>
         <div class="article-body">
-          <section id="part2"><span class="article-section-number">01</span><h2>從交付時間倒推</h2><p>工作室早上九點要收到渲染好的片段。運算要四小時，審片和修正各預留一小時，最晚就該在凌晨三點開工。真正能自由調度的只有三點之前的時間。</p></section>
-          <section id="part4"><span class="article-section-number">02</span><h2>算入重啟的成本</h2><p>假設一項工作每半小時儲存一次進度。若剛好在儲存前中斷，可能損失將近三十分鐘的成果。還要算上重新載入進度的時間，以及重做時消耗的電力。</p></section>
-          <section id="part6"><span class="article-section-number">03</span><h2>試排一張平行時刻表</h2><p>先讓系統試排一週，保留原本的執行時間。用實際完工紀錄檢查預計節省的電費。談調度折扣前，先讓客戶看清楚哪些交付會因此延誤。</p></section>
+          <p class="article-intro">隨著再生能源佔比攀升與電網峰谷電價差不斷擴大，「算力追隨風光、彈性負荷調度」成了能源與資料中心領域最迷人的敘事。從理論上看，運算叢集只要把高耗電任務移到半夜電價低谷執行，就能同時幫電網削峰填谷並大省電費。</p>
+
+          <p>然而，走進真實的機房營運就會發現，電力市場的價格曲線與企業客戶的業務截止時間，往往根本不在同一個頻道上。哪些運算工作真的能「等風來」，必須從客戶的交付底線一小時一小時倒推回來。</p>
+
+          <section id="part2">
+            <span class="article-section-number">01</span>
+            <h2>從交付時間倒推</h2>
+            <p>以一家影視或設計工作室為例：團隊要求早上九點準時收到渲染完成的高解析度片段。這項運算任務本身需要四小時的連續算力，為了應對素材錯誤與人工抽檢，審片和緊急修正又各需要預留一小時緩衝。倒推下來，任務最晚必須在凌晨三點整啟動。</p>
+            <blockquote>帳面上的十四小時交期，扣除執行與審核緩衝後，真正能等風來的往往只有前半夜。</blockquote>
+            <p>這意味著，即使客戶晚上七點就把檔案上傳進佇列，看似有整整十四個小時的彈性視窗，實際上真正可以讓調度系統自由挪移、等待低電價的只有晚上七點到凌晨三點之間的那幾個小時。一旦跨過凌晨三點這條紅線，無論當時電價飆到多高，機房都必須無條件全力開工。</p>
+          </section>
+
+          <section id="part4">
+            <span class="article-section-number">02</span>
+            <h2>算入重啟的成本</h2>
+            <p>彈性調度不僅要看能不能晚點開工，更要看中途被迫暫停（Preemption）時要付出多少隱藏代價。假設一項大型模擬或模型微調任務每半小時儲存一次檢查點（Checkpoint）。如果電網發出尖峰降載訊號、剛好在儲存前兩分鐘把任務中斷，那麼剛算完的將近三十分鐘進度就會瞬間歸零。</p>
+            <p>真正的帳本還不止於這三十分鐘的無效算力：當電價回落、任務重新排程啟動時，還得算上把龐大狀態重新載入記憶體的時間，以及重跑這段進度額外消耗的電力與硬體佔用。如果檢查點頻率太低、或任務重啟開銷過大，頻繁配合電網降載省下來的電費補貼，很可能連自己重算耗掉的算力成本都補不回來。</p>
+            <div class="moat-grid"><div><b>01</b><h3>倒推最晚開工線</h3><p>從客戶硬性交期扣除執行時長與人工覆核緩衝，畫出不可逾越的強制啟動紅線。</p></div><div><b>02</b><h3>核算檢查點損耗</h3><p>精確量化任務中途被搶佔時丟失的計算進度、狀態重載耗時與重複耗電成本。</p></div><div><b>03</b><h3>分級任務彈性度</h3><p>將訓練、渲染、回測與即時推理按容忍中斷程度分層，只把真正耐打斷的任務放入彈性池。</p></div><div><b>04</b><h3>校準電費折扣門檻</h3><p>確保電網或機房給予的降載折扣，顯著高於重啟損耗與客戶違約風險之和。</p></div></div>
+          </section>
+
+          <section id="part6">
+            <span class="article-section-number">03</span>
+            <h2>試排一張平行時刻表</h2>
+            <p>在向客戶推銷「彈性算力折扣」或向電網簽署需量反應（Demand Response）合約前，最穩妥的做法是先跑一週的「影子排程（Shadow Schedule）」。讓調度演算法根據即時電價提出每一次延後或暫停的建議，但實際上完全不動線上的生產任務，照原定計畫執行。</p>
+            <blockquote>在簽下彈性電價折扣前，先用一週的影子排程讓客戶親眼看見哪幾份交付會因此遲到。</blockquote>
+            <p>一週結束後，把影子排程預計省下的電費帳單，與原本的真實完工紀錄並排對照。客戶一眼就能看見：若接受這個折扣，過去七天裡哪幾筆交付會遲到、遲到多久。把真實的代價攤在陽光下談妥條款，彈性負載才能從概念驗證真正走向規模化商用。</p>
+          </section>
+
+          <section id="questions">
+            <span class="article-section-number">04</span>
+            <h2>我們會問創始人的五個問題</h2>
+            <ol class="founder-questions">
+              <li><span>01</span>在你承載的運算任務中，扣除執行時間與審核緩衝後，有多少比例真的擁有四小時以上的彈性視窗？</li>
+              <li><span>02</span>若任務在電網尖峰時被迫暫停，檢查點丟失、狀態重載與重算所耗費的真實成本是多少？</li>
+              <li><span>03</span>你是否跑過至少一週的「影子排程」，用真實歷史負載驗證節省電費與逾期率之間的交換比？</li>
+              <li><span>04</span>對接受彈性調度的客戶，你的合約是否明確界定了違約賠償上限與強制保底的交付紅線？</li>
+              <li><span>05</span>為了提高任務的可中斷性，投資在更輕量的檢查點機制，是否比爭取更高的電網補貼更具槓桿？</li>
+            </ol>
+          </section>
+
+          <section class="article-conclusion">
+            <h2>真正的算力彈性，來自演算法、電力市場與客戶承諾的精密咬合。</h2>
+            <p>讓資料中心成為電網的穩定器而非負擔，是能源與算力融合的長期方向。但只有算清最晚開工紅線、重啟損耗與真實交付影響的團隊，才能把「等風來」變成客戶與電網雙贏的穩定生意。</p>
+          </section>
+
           <div class="article-signoff"><span>Mahayana Capital</span><span>與遠見者同行，共築偉大事業。</span></div>
         </div>
       </div>
