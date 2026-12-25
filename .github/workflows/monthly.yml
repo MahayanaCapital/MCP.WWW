@@ -1,0 +1,40 @@
+name: Update market monthly
+on:
+  workflow_run:
+    workflows: ["Preserve market editions"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: update-market-monthly
+
+jobs:
+  update:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pymupdf==1.26.7
+      - run: |
+          git fetch origin refs/heads/market-archive:refs/remotes/origin/market-archive
+          python scripts/append-market-editions.py
+          git diff --check
+      - name: Commit bilingual editions and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- markets/monthly markets/index.html zh-tw/markets/index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh market monthly from daily archives"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
