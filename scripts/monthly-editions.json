@@ -1,6 +1,5 @@
 {
   "2026-12": {
-    "base_pages": {"en": 20, "zh-tw": 20},
-    "base_through": "2026-12-23"
+    "first_date": "2026-12-20"
   }
 }
