@@ -1,7 +1,9 @@
 name: Preserve market editions
 on:
   schedule:
-    - cron: '17 8,13 * * *'
+    # Asia/Shanghai: 09:00 and 21:17
+    - cron: '0 1 * * *'
+    - cron: '17 13 * * *'
   workflow_dispatch:
 permissions:
   contents: write
